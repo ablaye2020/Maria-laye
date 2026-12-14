@@ -19,6 +19,7 @@
     --ombre: 0 8px 32px rgba(201,106,134,0.18);
     --ombre-forte: 0 12px 40px rgba(201,106,134,0.28);
     --glass: rgba(255,255,255,0.75);
+    --danger: #c94c5c;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   html { scroll-behavior: smooth; }
@@ -26,81 +27,183 @@
     font-family: 'Segoe UI', -apple-system, 'Helvetica Neue', sans-serif;
     background: linear-gradient(135deg, #fff0f3 0%, #fdeef0 40%, #ffe4ec 70%, #fff8fa 100%);
     background-attachment: fixed;
-    color: var(--texte);
-    min-height: 100vh;
-    line-height: 1.5;
+    color: var(--texte); min-height: 100vh; line-height: 1.5;
     overflow-x: hidden;
-    position: relative;
   }
 
-  /* PARTICULES FLOTTANTES */
+  /* ============ AUTH SCREEN ============ */
+  #authScreen {
+    position: fixed; inset: 0; z-index: 500;
+    background: linear-gradient(135deg, #fdeef0, #fff8fa, #ffe4ec);
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px; overflow-y: auto;
+  }
+  #authScreen.hidden { display: none; }
+  .auth-box {
+    background: white; border-radius: 28px;
+    padding: 32px 26px; max-width: 400px; width: 100%;
+    box-shadow: 0 20px 60px rgba(201,106,134,0.35);
+    border: 1px solid var(--rose-poudre);
+    position: relative; overflow: hidden;
+    animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .auth-box::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--rose-poudre), var(--rose-moyen), var(--rose-fonce), var(--rose-moyen), var(--rose-poudre));
+  }
+  @keyframes popIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .auth-logo {
+    text-align: center; margin-bottom: 18px;
+  }
+  .auth-logo .flower {
+    font-size: 3rem; display: block;
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  .auth-logo h1 {
+    font-size: 1.4rem; color: var(--rose-profond);
+    font-weight: 600; margin-top: 8px;
+  }
+  .auth-logo p {
+    font-size: 0.82rem; color: var(--rose-fonce);
+    margin-top: 4px;
+  }
+  .auth-tabs {
+    display: flex; background: var(--rose-clair);
+    border-radius: 14px; padding: 4px; margin: 20px 0 18px;
+  }
+  .auth-tabs button {
+    flex: 1; border: none; background: none;
+    padding: 10px; border-radius: 11px;
+    cursor: pointer; font-size: 0.85rem;
+    font-weight: 600; color: var(--rose-fonce);
+    transition: all 0.25s;
+  }
+  .auth-tabs button.active {
+    background: white; color: var(--rose-profond);
+    box-shadow: 0 2px 8px rgba(201,106,134,0.2);
+  }
+  .auth-form { display: none; }
+  .auth-form.active { display: block; animation: fadeIn 0.3s; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .auth-form label {
+    display: block; font-size: 0.78rem;
+    color: var(--rose-fonce); margin: 12px 0 6px;
+    font-weight: 600;
+  }
+  .auth-form label:first-of-type { margin-top: 0; }
+  .auth-form input {
+    width: 100%; padding: 12px 14px;
+    border-radius: 14px; border: 1.5px solid var(--rose-poudre);
+    font-family: inherit; font-size: 0.9rem;
+    background: var(--gris-doux); color: var(--texte);
+    transition: all 0.2s;
+  }
+  .auth-form input:focus {
+    outline: none; border-color: var(--rose-moyen);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(244,168,184,0.25);
+  }
+  .auth-form button[type="submit"] {
+    width: 100%; margin-top: 18px;
+    background: linear-gradient(135deg, var(--rose-moyen), var(--rose-fonce));
+    color: white; border: none; padding: 14px;
+    border-radius: 15px; font-weight: 600;
+    cursor: pointer; font-size: 0.92rem;
+    box-shadow: 0 6px 18px rgba(201,106,134,0.35);
+    transition: all 0.2s;
+  }
+  .auth-form button[type="submit"]:active { transform: scale(0.97); }
+  .auth-error {
+    background: #ffe4e8; color: var(--danger);
+    padding: 10px 14px; border-radius: 12px;
+    font-size: 0.8rem; margin-top: 12px;
+    display: none; border-left: 3px solid var(--danger);
+  }
+  .auth-error.show { display: block; animation: shake 0.4s; }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+  }
+  .auth-note {
+    font-size: 0.72rem; color: var(--rose-fonce);
+    text-align: center; margin-top: 16px;
+    opacity: 0.8; line-height: 1.5;
+  }
+
+  /* ============ APP ============ */
+  #app.hidden { display: none; }
+
   .petals {
-    position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    position: fixed; inset: 0; pointer-events: none;
+    z-index: 0; overflow: hidden;
   }
   .petal {
     position: absolute; top: -10%;
     font-size: 18px; opacity: 0.5;
-    animation: fall linear infinite;
-    user-select: none;
+    animation: fall linear infinite; user-select: none;
   }
   @keyframes fall {
     0% { transform: translateY(-10vh) translateX(0) rotate(0deg); }
     100% { transform: translateY(110vh) translateX(40px) rotate(360deg); }
   }
 
-  /* HEADER */
   header {
     background: linear-gradient(135deg, #f4a8b8 0%, #c96a86 60%, #a84d6a 100%);
-    color: white;
-    padding: 28px 20px 22px;
-    text-align: center;
-    box-shadow: var(--ombre-forte);
+    color: white; padding: 24px 20px 20px;
+    text-align: center; box-shadow: var(--ombre-forte);
     border-radius: 0 0 36px 36px;
-    position: relative;
-    overflow: hidden;
-    z-index: 2;
+    position: relative; overflow: hidden; z-index: 2;
   }
   header::before {
     content: ""; position: absolute; inset: 0;
     background: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.25), transparent 50%),
                 radial-gradient(circle at 80% 80%, rgba(255,255,255,0.15), transparent 50%);
   }
-  header h1 {
-    font-size: 1.5rem; font-weight: 600; letter-spacing: 0.5px;
-    position: relative; text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  .user-bar {
+    display: flex; justify-content: space-between;
+    align-items: center; position: relative;
+    margin-bottom: 8px;
   }
-  header p { font-size: 0.85rem; opacity: 0.95; margin-top: 6px; position: relative; }
-  .save-status {
-    display: inline-flex; align-items: center; gap: 6px;
-    margin-top: 12px; padding: 4px 14px;
+  .user-greeting {
+    font-size: 0.82rem; opacity: 0.95;
+    text-align: left;
+  }
+  .user-greeting strong {
+    display: block; font-size: 1.05rem;
+    font-weight: 600; margin-top: 2px;
+  }
+  .logout-btn {
     background: rgba(255,255,255,0.22);
-    border-radius: 20px; font-size: 0.7rem;
-    backdrop-filter: blur(10px);
-    position: relative;
-    transition: all 0.3s;
+    border: none; color: white;
+    padding: 8px 14px; border-radius: 20px;
+    font-size: 0.75rem; font-weight: 600;
+    cursor: pointer; backdrop-filter: blur(10px);
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 5px;
   }
-  .save-status.ok { background: rgba(255,255,255,0.3); }
-  .save-status.error { background: rgba(200,40,60,0.4); }
-  .dot {
-    width: 7px; height: 7px; border-radius: 50%; background: #90ee90;
-    animation: pulse 1.8s ease-in-out infinite;
+  .logout-btn:active { transform: scale(0.95); background: rgba(255,255,255,0.35); }
+  header h1 {
+    font-size: 1.35rem; font-weight: 600;
+    letter-spacing: 0.5px; position: relative;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    margin-top: 6px;
   }
-  .save-status.error .dot { background: #ffb0b0; animation: none; }
-  @keyframes pulse {
-    0%,100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.5; transform: scale(0.7); }
-  }
+  header p { font-size: 0.82rem; opacity: 0.95; margin-top: 4px; position: relative; }
 
-  /* NAV */
   nav {
     display: flex; justify-content: space-around;
-    background: var(--glass);
-    backdrop-filter: blur(20px);
+    background: var(--glass); backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    margin: -18px 15px 0;
-    padding: 8px 5px;
-    border-radius: 22px;
-    box-shadow: var(--ombre);
+    margin: -18px 15px 0; padding: 8px 5px;
+    border-radius: 22px; box-shadow: var(--ombre);
     position: relative; z-index: 3;
     border: 1px solid rgba(255,255,255,0.6);
   }
@@ -111,19 +214,16 @@
     border-radius: 14px;
     transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
     flex: 1; display: flex; flex-direction: column;
-    align-items: center; gap: 3px;
-    font-weight: 500;
+    align-items: center; gap: 3px; font-weight: 500;
   }
   nav button .emoji { font-size: 1.25rem; transition: transform 0.3s; }
   nav button.active {
     background: linear-gradient(135deg, var(--rose-moyen), var(--rose-fonce));
-    color: white;
-    transform: translateY(-3px);
+    color: white; transform: translateY(-3px);
     box-shadow: 0 6px 16px rgba(201,106,134,0.4);
   }
   nav button.active .emoji { transform: scale(1.15) rotate(-8deg); }
 
-  /* LAYOUT */
   main { padding: 25px 15px 100px; max-width: 520px; margin: 0 auto; position: relative; z-index: 1; }
   .panel { display: none; }
   .panel.active { display: block; animation: slideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -132,14 +232,11 @@
     to { opacity: 1; transform: translateY(0); }
   }
   .card {
-    background: var(--blanc);
-    border-radius: 22px;
-    padding: 20px;
-    margin-bottom: 15px;
+    background: white; border-radius: 22px;
+    padding: 20px; margin-bottom: 15px;
     box-shadow: var(--ombre);
     border: 1px solid var(--rose-clair);
-    position: relative;
-    overflow: hidden;
+    position: relative; overflow: hidden;
   }
   .card::before {
     content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
@@ -147,20 +244,15 @@
   }
   .card h2 {
     font-size: 1rem; color: var(--rose-fonce);
-    margin-bottom: 14px;
-    display: flex; align-items: center; gap: 8px;
-    font-weight: 600;
+    margin-bottom: 14px; display: flex;
+    align-items: center; gap: 8px; font-weight: 600;
   }
 
-  /* CALENDRIER */
   .cal-header {
     display: flex; justify-content: space-between;
     align-items: center; margin-bottom: 14px;
   }
-  .cal-header h3 {
-    color: var(--rose-profond); font-size: 1.1rem;
-    font-weight: 600;
-  }
+  .cal-header h3 { color: var(--rose-profond); font-size: 1.1rem; font-weight: 600; }
   .cal-nav {
     background: var(--rose-clair); border: none;
     width: 36px; height: 36px; border-radius: 50%;
@@ -171,82 +263,48 @@
     box-shadow: 0 2px 8px rgba(201,106,134,0.15);
   }
   .cal-nav:hover, .cal-nav:active {
-    background: var(--rose-moyen); color: white;
-    transform: scale(0.95);
+    background: var(--rose-moyen); color: white; transform: scale(0.95);
   }
-  .cal-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 5px;
-  }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
   .cal-day-name {
     text-align: center; font-size: 0.68rem;
     color: var(--rose-fonce); font-weight: 600;
-    padding: 6px 0;
-    text-transform: uppercase; letter-spacing: 0.3px;
+    padding: 6px 0; text-transform: uppercase; letter-spacing: 0.3px;
   }
   .cal-day {
-    aspect-ratio: 1;
-    display: flex; align-items: center; justify-content: center;
-    border-radius: 14px;
-    font-size: 0.85rem;
-    cursor: pointer;
-    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-    background: var(--gris-doux);
-    position: relative;
-    border: 1.5px solid transparent;
-    font-weight: 500;
+    aspect-ratio: 1; display: flex;
+    align-items: center; justify-content: center;
+    border-radius: 14px; font-size: 0.85rem;
+    cursor: pointer; transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    background: var(--gris-doux); position: relative;
+    border: 1.5px solid transparent; font-weight: 500;
   }
   .cal-day:hover:not(.empty) { transform: scale(1.1); z-index: 1; }
   .cal-day.empty { background: transparent; cursor: default; }
-  .cal-day.today {
-    border-color: var(--rose-fonce); font-weight: 700;
-    box-shadow: 0 0 0 3px rgba(201,106,134,0.15);
-  }
-  .cal-day.period {
-    background: linear-gradient(135deg, var(--rose-fonce), var(--rose-profond));
-    color: white;
-    box-shadow: 0 4px 12px rgba(201,106,134,0.4);
-  }
-  .cal-day.fertile {
-    background: linear-gradient(135deg, var(--rose-clair), var(--rose-poudre));
-    color: var(--rose-profond);
-  }
-  .cal-day.ovulation {
-    background: linear-gradient(135deg, #ffd700, #f4b400);
-    color: #8a6d00; font-weight: 700;
-    box-shadow: 0 4px 12px rgba(255,215,0,0.4);
-  }
+  .cal-day.today { border-color: var(--rose-fonce); font-weight: 700; box-shadow: 0 0 0 3px rgba(201,106,134,0.15); }
+  .cal-day.period { background: linear-gradient(135deg, var(--rose-fonce), var(--rose-profond)); color: white; box-shadow: 0 4px 12px rgba(201,106,134,0.4); }
+  .cal-day.fertile { background: linear-gradient(135deg, var(--rose-clair), var(--rose-poudre)); color: var(--rose-profond); }
+  .cal-day.ovulation { background: linear-gradient(135deg, #ffd700, #f4b400); color: #8a6d00; font-weight: 700; box-shadow: 0 4px 12px rgba(255,215,0,0.4); }
   .cal-day.predicted {
-    background: repeating-linear-gradient(45deg,
-      var(--rose-poudre), var(--rose-poudre) 5px,
-      white 5px, white 10px);
-    color: var(--rose-profond);
-    border: 1.5px dashed var(--rose-fonce);
+    background: repeating-linear-gradient(45deg, var(--rose-poudre), var(--rose-poudre) 5px, white 5px, white 10px);
+    color: var(--rose-profond); border: 1.5px dashed var(--rose-fonce);
   }
-  .cal-day.selected {
-    box-shadow: 0 0 0 3px var(--rose-moyen), 0 4px 12px rgba(201,106,134,0.3);
-    transform: scale(1.05);
-  }
+  .cal-day.selected { box-shadow: 0 0 0 3px var(--rose-moyen), 0 4px 12px rgba(201,106,134,0.3); transform: scale(1.05); }
   .legend {
     display: flex; flex-wrap: wrap; gap: 12px;
     margin-top: 14px; font-size: 0.72rem;
     padding-top: 12px; border-top: 1px dashed var(--rose-poudre);
   }
   .legend span { display: flex; align-items: center; gap: 6px; color: var(--rose-profond); }
-  .legend i {
-    width: 14px; height: 14px; border-radius: 5px;
-    display: inline-block;
-  }
+  .legend i { width: 14px; height: 14px; border-radius: 5px; display: inline-block; }
 
-  /* FORMULAIRE */
   label {
     display: block; font-size: 0.78rem;
     color: var(--rose-fonce); margin: 14px 0 6px;
     font-weight: 600; letter-spacing: 0.3px;
   }
   label:first-of-type { margin-top: 0; }
-  select, input[type="date"], input[type="text"], textarea {
+  select, input[type="date"], textarea {
     width: 100%; padding: 12px 14px;
     border-radius: 14px; border: 1.5px solid var(--rose-poudre);
     font-family: inherit; font-size: 0.9rem;
@@ -255,7 +313,7 @@
   }
   select:focus, input:focus, textarea:focus {
     outline: none; border-color: var(--rose-moyen);
-    background: var(--blanc);
+    background: white;
     box-shadow: 0 0 0 3px rgba(244,168,184,0.2);
   }
   textarea { min-height: 85px; resize: vertical; line-height: 1.5; }
@@ -266,14 +324,12 @@
     font-size: 0.78rem; cursor: pointer;
     border: 1.5px solid transparent;
     transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-    user-select: none;
-    font-weight: 500;
+    user-select: none; font-weight: 500;
   }
   .chip:active { transform: scale(0.95); }
   .chip.selected {
     background: linear-gradient(135deg, var(--rose-moyen), var(--rose-fonce));
-    color: white;
-    border-color: var(--rose-fonce);
+    color: white; border-color: var(--rose-fonce);
     box-shadow: 0 4px 12px rgba(201,106,134,0.35);
     transform: scale(1.05);
   }
@@ -287,23 +343,17 @@
     box-shadow: 0 6px 18px rgba(201,106,134,0.35);
     letter-spacing: 0.3px;
   }
-  .btn:active { transform: scale(0.97); box-shadow: 0 2px 8px rgba(201,106,134,0.35); }
-  .btn.secondary {
-    background: linear-gradient(135deg, var(--rose-clair), var(--rose-poudre));
-    color: var(--rose-profond);
-    box-shadow: 0 4px 12px rgba(201,106,134,0.15);
+  .btn:active { transform: scale(0.97); }
+  .btn.danger {
+    background: linear-gradient(135deg, #e08b9b, var(--danger));
+    box-shadow: 0 6px 18px rgba(201,76,92,0.35);
   }
-  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
 
-  /* STATS */
-  .stats-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
-  }
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .stat {
-    background: linear-gradient(135deg, var(--rose-clair) 0%, var(--blanc) 100%);
+    background: linear-gradient(135deg, var(--rose-clair) 0%, white 100%);
     border-radius: 18px; padding: 16px 12px;
-    text-align: center;
-    border: 1px solid var(--rose-poudre);
+    text-align: center; border: 1px solid var(--rose-poudre);
     transition: transform 0.3s;
     position: relative; overflow: hidden;
   }
@@ -312,76 +362,54 @@
     width: 60px; height: 60px; border-radius: 50%;
     background: radial-gradient(circle, rgba(244,168,184,0.3), transparent 70%);
   }
-  .stat:active { transform: scale(0.98); }
-  .stat .value {
-    font-size: 1.8rem; font-weight: 700;
-    color: var(--rose-fonce);
-    line-height: 1.1;
-  }
+  .stat .value { font-size: 1.8rem; font-weight: 700; color: var(--rose-fonce); line-height: 1.1; }
   .stat .label {
     font-size: 0.68rem; color: var(--rose-profond);
     margin-top: 6px; text-transform: uppercase;
     letter-spacing: 0.5px; font-weight: 600;
   }
 
-  /* PROGRESS */
   .progress-ring {
     display: flex; align-items: center; gap: 16px;
     padding: 16px; background: var(--rose-clair);
     border-radius: 18px; margin-bottom: 12px;
   }
-  .ring {
-    width: 70px; height: 70px; position: relative;
-    flex-shrink: 0;
-  }
+  .ring { width: 70px; height: 70px; position: relative; flex-shrink: 0; }
   .ring svg { transform: rotate(-90deg); }
   .ring circle { fill: none; stroke-width: 8; stroke-linecap: round; }
   .ring .bg { stroke: var(--rose-poudre); }
-  .ring .fg { stroke: url(#grad); transition: stroke-dashoffset 0.8s; }
+  .ring .fg { transition: stroke-dashoffset 0.8s; }
   .ring-label {
-    position: absolute; inset: 0; display: flex;
-    align-items: center; justify-content: center;
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
     font-size: 0.75rem; font-weight: 700; color: var(--rose-fonce);
   }
   .progress-info h4 { color: var(--rose-profond); font-size: 0.9rem; margin-bottom: 3px; }
   .progress-info p { font-size: 0.75rem; color: var(--rose-fonce); }
 
-  /* HISTORIQUE */
   .cycle-item {
     display: flex; justify-content: space-between;
     align-items: center; padding: 14px;
-    background: linear-gradient(135deg, var(--gris-doux), var(--blanc));
+    background: linear-gradient(135deg, var(--gris-doux), white);
     border-radius: 16px; margin-bottom: 10px;
     font-size: 0.85rem;
     border: 1px solid var(--rose-clair);
-    transition: transform 0.2s;
   }
-  .cycle-item:active { transform: scale(0.98); }
-  .cycle-item .date {
-    color: var(--rose-profond); font-weight: 600;
-    font-size: 0.9rem;
-  }
-  .cycle-item .duration {
-    color: var(--rose-fonce); font-size: 0.75rem;
-    margin-top: 3px;
-  }
+  .cycle-item .date { color: var(--rose-profond); font-weight: 600; font-size: 0.9rem; }
+  .cycle-item .duration { color: var(--rose-fonce); font-size: 0.75rem; margin-top: 3px; }
   .cycle-badge {
     background: var(--rose-moyen); color: white;
     padding: 4px 10px; border-radius: 12px;
     font-size: 0.7rem; font-weight: 600;
   }
 
-  /* JOURNAL */
   .journal-entry {
-    background: linear-gradient(135deg, var(--rose-clair), #fff);
+    background: linear-gradient(135deg, var(--rose-clair), white);
     border-left: 4px solid var(--rose-moyen);
-    border-radius: 14px;
-    padding: 14px; margin-bottom: 12px;
-    font-size: 0.88rem; line-height: 1.55;
-    transition: transform 0.2s;
-    position: relative;
+    border-radius: 14px; padding: 14px;
+    margin-bottom: 12px; font-size: 0.88rem;
+    line-height: 1.55; position: relative;
   }
-  .journal-entry:active { transform: scale(0.99); }
   .journal-entry .meta {
     font-size: 0.7rem; color: var(--rose-fonce);
     margin-bottom: 6px; font-weight: 600;
@@ -389,19 +417,16 @@
     align-items: center;
   }
   .journal-entry .delete {
-    background: none; border: none; color: var(--rose-fonce);
-    cursor: pointer; font-size: 0.9rem;
-    padding: 4px; border-radius: 8px;
-    transition: all 0.2s;
+    background: none; border: none;
+    color: var(--rose-fonce); cursor: pointer;
+    font-size: 0.9rem; padding: 4px;
+    border-radius: 8px; transition: all 0.2s;
   }
-  .journal-entry .delete:active {
-    background: var(--rose-poudre); transform: scale(0.9);
-  }
+  .journal-entry .delete:active { background: var(--rose-poudre); transform: scale(0.9); }
 
   .empty-msg {
     text-align: center; padding: 32px 10px;
-    color: var(--rose-fonce); font-size: 0.85rem;
-    opacity: 0.85;
+    color: var(--rose-fonce); font-size: 0.85rem; opacity: 0.85;
   }
   .empty-msg .big {
     font-size: 2.8rem; display: block; margin-bottom: 10px;
@@ -412,21 +437,18 @@
     50% { transform: translateY(-8px); }
   }
 
-  /* TOAST */
   .toast {
     position: fixed; bottom: 100px; left: 50%;
     transform: translateX(-50%) translateY(30px);
     background: linear-gradient(135deg, var(--rose-fonce), var(--rose-profond));
     color: white; padding: 14px 24px; border-radius: 30px;
     font-size: 0.85rem; opacity: 0;
-    pointer-events: none; transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
     box-shadow: 0 8px 28px rgba(201,106,134,0.5);
     z-index: 1000; font-weight: 500;
   }
-  .toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
   footer {
     text-align: center; font-size: 0.7rem;
@@ -434,7 +456,6 @@
     opacity: 0.75; position: relative; z-index: 1;
   }
 
-  /* MODAL */
   .modal-bg {
     position: fixed; inset: 0;
     background: rgba(138,61,85,0.5);
@@ -443,22 +464,19 @@
     z-index: 999; padding: 20px;
   }
   .modal-bg.show { display: flex; animation: fadeIn 0.3s; }
-  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
   .modal {
     background: white; border-radius: 22px;
     padding: 24px; max-width: 400px; width: 100%;
     box-shadow: 0 20px 60px rgba(0,0,0,0.3);
     animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
-  @keyframes popIn {
-    from { transform: scale(0.85); opacity: 0; }
-    to { transform: scale(1); opacity: 1; }
-  }
   .modal h3 { color: var(--rose-profond); margin-bottom: 12px; font-size: 1.05rem; }
-  .modal p { font-size: 0.85rem; color: var(--texte); margin-bottom: 16px; line-height: 1.5; }
+  .modal p { font-size: 0.85rem; margin-bottom: 16px; line-height: 1.5; }
+  .modal-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .modal .btn { margin-top: 0; padding: 12px; font-size: 0.85rem; }
 
   @media (max-width: 380px) {
-    header h1 { font-size: 1.25rem; }
+    header h1 { font-size: 1.15rem; }
     .stat .value { font-size: 1.5rem; }
     nav button { font-size: 0.62rem; }
   }
@@ -466,169 +484,204 @@
 </head>
 <body>
 
-<div class="petals" id="petals"></div>
+<!-- ============ AUTH SCREEN ============ -->
+<div id="authScreen">
+  <div class="auth-box">
+    <div class="auth-logo">
+      <span class="flower">🌸</span>
+      <h1>Pink Diary</h1>
+      <p>Ton petit univers intime 💕</p>
+    </div>
 
-<header>
-  <h1>🌸 Pink Diary by Mariama 🤍</h1>
-  <p>Mon petit univers, mon cycle, mon bien-être</p>
-  <div class="save-status ok" id="saveStatus">
-    <span class="dot"></span>
-    <span id="saveText">Sauvegarde active</span>
+    <div class="auth-tabs">
+      <button class="active" data-tab="login">Connexion</button>
+      <button data-tab="signup">Inscription</button>
+    </div>
+
+    <form class="auth-form active" id="loginForm">
+      <label>Email</label>
+      <input type="email" id="loginEmail" required autocomplete="email" />
+      <label>Mot de passe</label>
+      <input type="password" id="loginPassword" required autocomplete="current-password" />
+      <div class="auth-error" id="loginError"></div>
+      <button type="submit">Se connecter 💗</button>
+    </form>
+
+    <form class="auth-form" id="signupForm">
+      <label>Prénom</label>
+      <input type="text" id="signupName" required maxlength="30" autocomplete="given-name" />
+      <label>Email</label>
+      <input type="email" id="signupEmail" required autocomplete="email" />
+      <label>Mot de passe (6 caractères min.)</label>
+      <input type="password" id="signupPassword" required minlength="6" autocomplete="new-password" />
+      <label>Confirmer le mot de passe</label>
+      <input type="password" id="signupPassword2" required minlength="6" autocomplete="new-password" />
+      <div class="auth-error" id="signupError"></div>
+      <button type="submit">Créer mon compte 🌸</button>
+    </form>
+
+    <p class="auth-note">
+      🔒 Tes données restent privées sur cet appareil.<br>
+      Chaque compte a son propre espace isolé.
+    </p>
   </div>
-</header>
+</div>
 
-<nav>
-  <button class="active" data-panel="calendar"><span class="emoji">📅</span>Calendrier</button>
-  <button data-panel="dashboard"><span class="emoji">📊</span>Tableau</button>
-  <button data-panel="history"><span class="emoji">📜</span>Historique</button>
-  <button data-panel="journal"><span class="emoji">📖</span>Journal</button>
-</nav>
+<!-- ============ APP ============ -->
+<div id="app" class="hidden">
+  <div class="petals" id="petals"></div>
 
-<main>
-
-  <section class="panel active" id="calendar">
-    <div class="card">
-      <div class="cal-header">
-        <button class="cal-nav" id="prevMonth">‹</button>
-        <h3 id="monthLabel">Mois</h3>
-        <button class="cal-nav" id="nextMonth">›</button>
+  <header>
+    <div class="user-bar">
+      <div class="user-greeting">
+        <span>Bonjour,</span>
+        <strong id="userName">—</strong>
       </div>
-      <div class="cal-grid" id="calGrid"></div>
-      <div class="legend">
-        <span><i style="background:var(--rose-fonce)"></i>Règles</span>
-        <span><i style="background:var(--rose-poudre)"></i>Fertile</span>
-        <span><i style="background:#ffd700"></i>Ovulation</span>
-        <span><i style="background:repeating-linear-gradient(45deg,var(--rose-poudre),var(--rose-poudre) 4px,white 4px,white 8px);border:1px dashed var(--rose-fonce)"></i>Prévu</span>
-      </div>
+      <button class="logout-btn" id="logoutBtn">
+        <span>🚪</span> Déconnexion
+      </button>
     </div>
+    <h1>🌸 Pink Diary 🤍</h1>
+    <p>Mon petit univers, mon cycle, mon bien-être</p>
+  </header>
 
-    <div class="card">
-      <h2>✍️ Noter ce jour</h2>
-      <label>Date</label>
-      <input type="date" id="entryDate" />
+  <nav>
+    <button class="active" data-panel="calendar"><span class="emoji">📅</span>Calendrier</button>
+    <button data-panel="dashboard"><span class="emoji">📊</span>Tableau</button>
+    <button data-panel="history"><span class="emoji">📜</span>Historique</button>
+    <button data-panel="journal"><span class="emoji">📖</span>Journal</button>
+  </nav>
 
-      <label>État du jour</label>
-      <div class="chips" id="periodChips">
-        <span class="chip" data-val="period">🩸 Règles</span>
-        <span class="chip" data-val="none">✨ Rien de spécial</span>
-      </div>
-
-      <label>Humeur</label>
-      <div class="chips" id="moodChips">
-        <span class="chip" data-val="heureuse">😊 Heureuse</span>
-        <span class="chip" data-val="triste">😢 Triste</span>
-        <span class="chip" data-val="irritable">😠 Irritable</span>
-        <span class="chip" data-val="fatiguee">😴 Fatiguée</span>
-        <span class="chip" data-val="anxieuse">😰 Anxieuse</span>
-        <span class="chip" data-val="calme">😌 Calme</span>
-      </div>
-
-      <label>Symptômes</label>
-      <div class="chips" id="symptomChips">
-        <span class="chip" data-val="crampes">Crampes</span>
-        <span class="chip" data-val="maux-tete">Maux de tête</span>
-        <span class="chip" data-val="ballonnements">Ballonnements</span>
-        <span class="chip" data-val="nausees">Nausées</span>
-        <span class="chip" data-val="sensibilite">Seins sensibles</span>
-        <span class="chip" data-val="acne">Acné</span>
-        <span class="chip" data-val="fringales">Fringales</span>
-      </div>
-
-      <label>Douleur (0 à 5)</label>
-      <select id="painLevel">
-        <option value="0">0 — Aucune</option>
-        <option value="1">1 — Légère</option>
-        <option value="2">2 — Modérée</option>
-        <option value="3">3 — Gênante</option>
-        <option value="4">4 — Forte</option>
-        <option value="5">5 — Très forte</option>
-      </select>
-
-      <label>Pertes vaginales</label>
-      <select id="discharge">
-        <option value="aucune">Aucune</option>
-        <option value="blanches">Blanches / crémeuses</option>
-        <option value="claires">Claires / liquides</option>
-        <option value="filantes">Filantes (comme du blanc d'œuf)</option>
-        <option value="jaunes">Jaunâtres</option>
-        <option value="brunes">Brunâtres</option>
-      </select>
-
-      <label>Note personnelle</label>
-      <textarea id="noteText" placeholder="Comment te sens-tu aujourd'hui ? 💕"></textarea>
-
-      <button class="btn" id="saveEntry">💾 Enregistrer cette journée</button>
-    </div>
-
-    <div class="card">
-      <h2>💾 Mes données</h2>
-      <p style="font-size:0.8rem;color:var(--rose-fonce);margin-bottom:12px;">
-        Exporte régulièrement tes données pour ne rien perdre.
-      </p>
-      <div class="btn-row">
-        <button class="btn secondary" id="exportBtn">📤 Exporter</button>
-        <button class="btn secondary" id="importBtn">📥 Importer</button>
-      </div>
-      <input type="file" id="importFile" accept="application/json" style="display:none" />
-      <button class="btn secondary" id="clearBtn" style="margin-top:10px">🗑️ Tout effacer</button>
-    </div>
-  </section>
-
-  <section class="panel" id="dashboard">
-    <div class="card">
-      <h2>📊 Mes statistiques</h2>
-      <div class="stats-grid">
-        <div class="stat">
-          <div class="value" id="statCycle">—</div>
-          <div class="label">Cycle moyen (j)</div>
+  <main>
+    <section class="panel active" id="calendar">
+      <div class="card">
+        <div class="cal-header">
+          <button class="cal-nav" id="prevMonth">‹</button>
+          <h3 id="monthLabel">Mois</h3>
+          <button class="cal-nav" id="nextMonth">›</button>
         </div>
-        <div class="stat">
-          <div class="value" id="statPeriod">—</div>
-          <div class="label">Règles moy. (j)</div>
-        </div>
-        <div class="stat">
-          <div class="value" id="statCount">0</div>
-          <div class="label">Cycles suivis</div>
-        </div>
-        <div class="stat">
-          <div class="value" id="statNext">—</div>
-          <div class="label">Prochaines règles</div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="legend">
+          <span><i style="background:var(--rose-fonce)"></i>Règles</span>
+          <span><i style="background:var(--rose-poudre)"></i>Fertile</span>
+          <span><i style="background:#ffd700"></i>Ovulation</span>
+          <span><i style="background:repeating-linear-gradient(45deg,var(--rose-poudre),var(--rose-poudre) 4px,white 4px,white 8px);border:1px dashed var(--rose-fonce)"></i>Prévu</span>
         </div>
       </div>
-    </div>
 
-    <div class="card">
-      <h2>💗 Prédictions</h2>
-      <div id="predictions"></div>
-    </div>
+      <div class="card">
+        <h2>✍️ Noter ce jour</h2>
+        <label>Date</label>
+        <input type="date" id="entryDate" />
 
-    <div class="card">
-      <h2>🎀 Conseil du jour</h2>
-      <p id="tipText" style="font-size:0.88rem;color:var(--rose-profond);line-height:1.6;"></p>
-    </div>
-  </section>
+        <label>État du jour</label>
+        <div class="chips" id="periodChips">
+          <span class="chip" data-val="period">🩸 Règles</span>
+          <span class="chip" data-val="none">✨ Rien de spécial</span>
+        </div>
 
-  <section class="panel" id="history">
-    <div class="card">
-      <h2>📜 Historique des cycles</h2>
-      <div id="historyList"></div>
-    </div>
-  </section>
+        <label>Humeur</label>
+        <div class="chips" id="moodChips">
+          <span class="chip" data-val="heureuse">😊 Heureuse</span>
+          <span class="chip" data-val="triste">😢 Triste</span>
+          <span class="chip" data-val="irritable">😠 Irritable</span>
+          <span class="chip" data-val="fatiguee">😴 Fatiguée</span>
+          <span class="chip" data-val="anxieuse">😰 Anxieuse</span>
+          <span class="chip" data-val="calme">😌 Calme</span>
+        </div>
 
-  <section class="panel" id="journal">
-    <div class="card">
-      <h2>📖 Journal de bien-être</h2>
-      <textarea id="journalText" placeholder="Écris ce que tu ressens, tes pensées, tes petites victoires... 💕"></textarea>
-      <button class="btn" id="saveJournal">💌 Ajouter au journal</button>
-    </div>
-    <div class="card">
-      <h2>💭 Mes entrées</h2>
-      <div id="journalList"></div>
-    </div>
-  </section>
+        <label>Symptômes</label>
+        <div class="chips" id="symptomChips">
+          <span class="chip" data-val="crampes">Crampes</span>
+          <span class="chip" data-val="maux-tete">Maux de tête</span>
+          <span class="chip" data-val="ballonnements">Ballonnements</span>
+          <span class="chip" data-val="nausees">Nausées</span>
+          <span class="chip" data-val="sensibilite">Seins sensibles</span>
+          <span class="chip" data-val="acne">Acné</span>
+          <span class="chip" data-val="fringales">Fringales</span>
+        </div>
 
-  <footer>Pink Diary by Mariama 💕 — Tes données restent privées sur ton appareil.</footer>
-</main>
+        <label>Douleur (0 à 5)</label>
+        <select id="painLevel">
+          <option value="0">0 — Aucune</option>
+          <option value="1">1 — Légère</option>
+          <option value="2">2 — Modérée</option>
+          <option value="3">3 — Gênante</option>
+          <option value="4">4 — Forte</option>
+          <option value="5">5 — Très forte</option>
+        </select>
+
+        <label>Pertes vaginales</label>
+        <select id="discharge">
+          <option value="aucune">Aucune</option>
+          <option value="blanches">Blanches / crémeuses</option>
+          <option value="claires">Claires / liquides</option>
+          <option value="filantes">Filantes (comme du blanc d'œuf)</option>
+          <option value="jaunes">Jaunâtres</option>
+          <option value="brunes">Brunâtres</option>
+        </select>
+
+        <label>Note personnelle</label>
+        <textarea id="noteText" placeholder="Comment te sens-tu aujourd'hui ? 💕"></textarea>
+
+        <button class="btn" id="saveEntry">💾 Enregistrer cette journée</button>
+      </div>
+    </section>
+
+    <section class="panel" id="dashboard">
+      <div class="card">
+        <h2>📊 Mes statistiques</h2>
+        <div class="stats-grid">
+          <div class="stat">
+            <div class="value" id="statCycle">—</div>
+            <div class="label">Cycle moyen (j)</div>
+          </div>
+          <div class="stat">
+            <div class="value" id="statPeriod">—</div>
+            <div class="label">Règles moy. (j)</div>
+          </div>
+          <div class="stat">
+            <div class="value" id="statCount">0</div>
+            <div class="label">Cycles suivis</div>
+          </div>
+          <div class="stat">
+            <div class="value" id="statNext">—</div>
+            <div class="label">Prochaines règles</div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>💗 Prédictions</h2>
+        <div id="predictions"></div>
+      </div>
+      <div class="card">
+        <h2>🎀 Conseil du jour</h2>
+        <p id="tipText" style="font-size:0.88rem;color:var(--rose-profond);line-height:1.6;"></p>
+      </div>
+    </section>
+
+    <section class="panel" id="history">
+      <div class="card">
+        <h2>📜 Historique des cycles</h2>
+        <div id="historyList"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="journal">
+      <div class="card">
+        <h2>📖 Journal de bien-être</h2>
+        <textarea id="journalText" placeholder="Écris ce que tu ressens, tes pensées, tes petites victoires... 💕"></textarea>
+        <button class="btn" id="saveJournal">💌 Ajouter au journal</button>
+      </div>
+      <div class="card">
+        <h2>💭 Mes entrées</h2>
+        <div id="journalList"></div>
+      </div>
+    </section>
+
+    <footer>Pink Diary 💕 — Ton espace privé, rien qu'à toi.</footer>
+  </main>
+</div>
 
 <div class="toast" id="toast"></div>
 
@@ -636,7 +689,7 @@
   <div class="modal">
     <h3 id="modalTitle">Titre</h3>
     <p id="modalText">Message</p>
-    <button class="btn" id="modalOk">OK</button>
+    <div class="modal-btns" id="modalBtns"></div>
   </div>
 </div>
 
@@ -644,33 +697,39 @@
 (function() {
   'use strict';
 
-  /* ---------- GESTION ROBUSTE DU STOCKAGE ---------- */
-  const Storage = (function() {
-    let type = 'memory';      // 'local' | 'memory'
-    let mem = {};
-    let available = false;
+  /* ============ UTILS ============ */
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => document.querySelectorAll(s);
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const fmt = (d) => `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+  const parseDate = (s) => { const [y,m,dd] = s.split('-').map(Number); return new Date(y, m-1, dd); };
+  const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
+  const dayDiff = (a, b) => Math.round((b - a) / 86400000);
 
+  /* ============ SHA-256 HASH ============ */
+  async function sha256(str) {
+    const buf = new TextEncoder().encode(str);
+    const hashBuf = await crypto.subtle.digest('SHA-256', buf);
+    return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2,'0')).join('');
+  }
+
+  /* ============ STORAGE ============ */
+  const Storage = (function() {
+    let available = false;
+    const mem = {};
     try {
-      localStorage.setItem('__pd_test__', '1');
-      localStorage.removeItem('__pd_test__');
+      localStorage.setItem('__t__', '1');
+      localStorage.removeItem('__t__');
       available = true;
-      type = 'local';
-    } catch (e) {
-      console.warn('localStorage indisponible :', e);
-      available = false;
-    }
+    } catch (e) { console.warn('localStorage indisponible'); }
 
     return {
       isPersistent: () => available,
       get(key, def) {
         try {
           const raw = available ? localStorage.getItem('pd_' + key) : mem['pd_' + key];
-          if (raw === null || raw === undefined) return def;
-          return JSON.parse(raw);
-        } catch (e) {
-          console.warn('Erreur lecture', key, e);
-          return def;
-        }
+          return raw == null ? def : JSON.parse(raw);
+        } catch (e) { return def; }
       },
       set(key, val) {
         try {
@@ -678,54 +737,77 @@
           if (available) localStorage.setItem('pd_' + key, raw);
           else mem['pd_' + key] = raw;
           return true;
-        } catch (e) {
-          console.error('Erreur écriture', key, e);
-          return false;
-        }
-      },
-      remove(key) {
-        if (available) localStorage.removeItem('pd_' + key);
-        else delete mem['pd_' + key];
+        } catch (e) { console.error(e); return false; }
       }
     };
   })();
 
-  /* ---------- INDICATEUR DE SAUVEGARDE ---------- */
-  function updateSaveStatus() {
-    const el = document.getElementById('saveStatus');
-    const txt = document.getElementById('saveText');
-    if (Storage.isPersistent()) {
-      el.className = 'save-status ok';
-      txt.textContent = 'Sauvegarde active';
-    } else {
-      el.className = 'save-status error';
-      txt.textContent = '⚠️ Navigation privée — exporte tes données';
-    }
+  /* ============ STATE ============ */
+  let currentUser = null;  // { id, name, email }
+  let entries = {};
+  let journal = [];
+
+  /* ============ AUTH ============ */
+  async function getUsers() {
+    return Storage.get('users', {});
   }
-  updateSaveStatus();
+  async function saveUsers(users) {
+    return Storage.set('users', users);
+  }
 
-  /* ---------- DONNÉES ---------- */
-  let entries = Storage.get('entries', {});
-  let journal = Storage.get('journal', []);
-  if (typeof entries !== 'object' || entries === null) entries = {};
-  if (!Array.isArray(journal)) journal = [];
+  async function signup(name, email, password) {
+    const users = await getUsers();
+    const key = email.toLowerCase().trim();
+    if (users[key]) throw new Error('Cet email est déjà utilisé');
+    const passwordHash = await sha256(password);
+    const userId = 'u_' + Date.now() + '_' + Math.random().toString(36).slice(2,8);
+    users[key] = {
+      id: userId,
+      name: name.trim(),
+      email: key,
+      passwordHash,
+      createdAt: new Date().toISOString()
+    };
+    await saveUsers(users);
+    return { id: userId, name: name.trim(), email: key };
+  }
 
-  /* ---------- UTILS ---------- */
-  const $ = (s) => document.querySelector(s);
-  const $$ = (s) => document.querySelectorAll(s);
-  const pad2 = (n) => String(n).padStart(2, '0');
-  const fmt = (d) => `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
-  const parseDate = (s) => {
-    const [y, m, dd] = s.split('-').map(Number);
-    return new Date(y, m - 1, dd);
-  };
-  const addDays = (d, n) => {
-    const x = new Date(d);
-    x.setDate(x.getDate() + n);
-    return x;
-  };
-  const dayDiff = (a, b) => Math.round((b - a) / 86400000);
+  async function login(email, password) {
+    const users = await getUsers();
+    const key = email.toLowerCase().trim();
+    const user = users[key];
+    if (!user) throw new Error('Aucun compte avec cet email');
+    const hash = await sha256(password);
+    if (hash !== user.passwordHash) throw new Error('Mot de passe incorrect');
+    return { id: user.id, name: user.name, email: user.email };
+  }
 
+  function loadUserData(userId) {
+    entries = Storage.get('entries_' + userId, {});
+    journal = Storage.get('journal_' + userId, []);
+    if (typeof entries !== 'object' || entries === null) entries = {};
+    if (!Array.isArray(journal)) journal = [];
+  }
+
+  function saveUserData() {
+    if (!currentUser) return;
+    Storage.set('entries_' + currentUser.id, entries);
+    Storage.set('journal_' + currentUser.id, journal);
+  }
+
+  function setSession(user) {
+    currentUser = user;
+    if (user) Storage.set('session', { id: user.id, email: user.email, name: user.name });
+    else Storage.set('session', null);
+  }
+
+  function restoreSession() {
+    const s = Storage.get('session', null);
+    if (!s) return null;
+    return s;
+  }
+
+  /* ============ UI TOAST & MODAL ============ */
   function toast(msg) {
     const t = $('#toast');
     t.textContent = msg;
@@ -734,30 +816,110 @@
     t._timer = setTimeout(() => t.classList.remove('show'), 2200);
   }
 
-  function showModal(title, text, onOk) {
+  function showModal(title, text, buttons) {
     $('#modalTitle').textContent = title;
     $('#modalText').textContent = text;
-    const bg = $('#modalBg');
-    bg.classList.add('show');
-    const okBtn = $('#modalOk');
-    const handler = () => {
-      bg.classList.remove('show');
-      okBtn.removeEventListener('click', handler);
-      if (onOk) onOk();
-    };
-    okBtn.addEventListener('click', handler);
-    bg.addEventListener('click', (e) => {
-      if (e.target === bg) { bg.classList.remove('show'); okBtn.removeEventListener('click', handler); }
+    const btns = $('#modalBtns');
+    btns.innerHTML = '';
+    buttons.forEach(b => {
+      const el = document.createElement('button');
+      el.className = 'btn ' + (b.class || '');
+      el.textContent = b.label;
+      el.addEventListener('click', () => {
+        $('#modalBg').classList.remove('show');
+        if (b.onClick) b.onClick();
+      });
+      btns.appendChild(el);
     });
+    $('#modalBg').classList.add('show');
   }
 
-  /* ---------- PARTICULES DE PÉTALES ---------- */
+  /* ============ AUTH UI ============ */
+  $$('.auth-tabs button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $$('.auth-tabs button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      $$('.auth-form').forEach(f => f.classList.remove('active'));
+      $('#' + btn.dataset.tab + 'Form').classList.add('active');
+    });
+  });
+
+  function showAuthError(id, msg) {
+    const el = document.getElementById(id);
+    el.textContent = msg;
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 4000);
+  }
+
+  $('#loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = $('#loginEmail').value;
+    const pwd = $('#loginPassword').value;
+    try {
+      const user = await login(email, pwd);
+      setSession(user);
+      enterApp(user);
+    } catch (err) {
+      showAuthError('loginError', err.message);
+    }
+  });
+
+  $('#signupForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = $('#signupName').value.trim();
+    const email = $('#signupEmail').value;
+    const pwd = $('#signupPassword').value;
+    const pwd2 = $('#signupPassword2').value;
+    if (pwd !== pwd2) { showAuthError('signupError', 'Les mots de passe ne correspondent pas'); return; }
+    if (name.length < 2) { showAuthError('signupError', 'Prénom trop court'); return; }
+    try {
+      const user = await signup(name, email, pwd);
+      setSession(user);
+      enterApp(user);
+    } catch (err) {
+      showAuthError('signupError', err.message);
+    }
+  });
+
+  $('#logoutBtn').addEventListener('click', () => {
+    showModal('Déconnexion', 'Veux-tu vraiment te déconnecter ?', [
+      { label: 'Annuler', class: '', onClick: () => {} },
+      { label: 'Oui, sortir', class: 'danger', onClick: () => {
+        setSession(null);
+        currentUser = null;
+        entries = {};
+        journal = [];
+        $('#app').classList.add('hidden');
+        $('#authScreen').classList.remove('hidden');
+        $('#loginForm').reset();
+        $('#signupForm').reset();
+        toast('À bientôt 💕');
+      }}
+    ]);
+  });
+
+  function enterApp(user) {
+    $('#authScreen').classList.add('hidden');
+    $('#app').classList.remove('hidden');
+    $('#userName').textContent = user.name + ' 💗';
+    loadUserData(user.id);
+    createPetals();
+    resetUIState();
+    renderCalendar();
+    updateDashboard();
+    renderJournal();
+    updateHistory();
+    $('#entryDate').value = selectedDate;
+    loadEntry(selectedDate);
+  }
+
+  /* ============ PETALS ============ */
   function createPetals() {
-    const container = document.getElementById('petals');
-    if (!container) return;
-    const emojis = ['🌸', '🤍', '💗', '🌷', '✨', '🩷'];
-    const count = 12;
-    for (let i = 0; i < count; i++) {
+    const container = $('#petals');
+    if (!container || container.dataset.filled) return;
+    container.dataset.filled = '1';
+    const emojis = ['🌸','🤍','💗','🌷','✨','🩷'];
+    for (let i = 0; i < 12; i++) {
       const p = document.createElement('div');
       p.className = 'petal';
       p.textContent = emojis[i % emojis.length];
@@ -770,7 +932,7 @@
     }
   }
 
-  /* ---------- NAVIGATION ---------- */
+  /* ============ NAVIGATION ============ */
   $$('nav button').forEach(btn => {
     btn.addEventListener('click', () => {
       $$('nav button').forEach(b => b.classList.remove('active'));
@@ -784,43 +946,36 @@
     });
   });
 
-  /* ---------- CHIPS ---------- */
+  /* ============ CHIPS ============ */
   function setupChips(sel, multi) {
-    const container = $(sel);
-    if (!container) return;
-    container.querySelectorAll('.chip').forEach(chip => {
+    const c = $(sel); if (!c) return;
+    c.querySelectorAll('.chip').forEach(chip => {
       chip.addEventListener('click', () => {
         if (multi) chip.classList.toggle('selected');
         else {
-          container.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+          c.querySelectorAll('.chip').forEach(x => x.classList.remove('selected'));
           chip.classList.add('selected');
         }
       });
     });
   }
-  function getSelected(sel) {
-    return Array.from($(sel).querySelectorAll('.chip.selected')).map(c => c.dataset.val);
-  }
-  function setSelected(sel, vals) {
-    $(sel).querySelectorAll('.chip').forEach(c => {
-      if (vals.includes(c.dataset.val)) c.classList.add('selected');
-      else c.classList.remove('selected');
-    });
-  }
+  const getSelected = (sel) => Array.from($(sel).querySelectorAll('.chip.selected')).map(c => c.dataset.val);
+  const setSelected = (sel, vals) => $(sel).querySelectorAll('.chip').forEach(c => {
+    if (vals.includes(c.dataset.val)) c.classList.add('selected');
+    else c.classList.remove('selected');
+  });
   setupChips('#periodChips', false);
   setupChips('#moodChips', false);
   setupChips('#symptomChips', true);
 
-  /* ---------- CALCUL DES CYCLES ---------- */
+  /* ============ CYCLES ============ */
   function computeCycleInfo() {
     const periodDays = Object.keys(entries)
       .filter(d => entries[d] && entries[d].period)
       .sort();
-
     if (periodDays.length === 0) {
       return { cycles: [], avgCycle: 28, avgPeriod: 5, lastStart: null, nextPeriod: null, ovulation: null, fertile: [] };
     }
-
     const cycles = [];
     let current = null;
     for (const d of periodDays) {
@@ -837,14 +992,9 @@
       const diff = dayDiff(parseDate(cycles[i-1].start), parseDate(cycles[i].start));
       if (diff > 15 && diff < 60) lengths.push(diff);
     }
-    const avgCycle = lengths.length
-      ? Math.round(lengths.reduce((a, b) => a + b, 0) / lengths.length)
-      : 28;
-
+    const avgCycle = lengths.length ? Math.round(lengths.reduce((a,b)=>a+b,0) / lengths.length) : 28;
     const plens = cycles.map(c => c.days.length);
-    const avgPeriod = plens.length
-      ? Math.round(plens.reduce((a, b) => a + b, 0) / plens.length)
-      : 5;
+    const avgPeriod = plens.length ? Math.round(plens.reduce((a,b)=>a+b,0) / plens.length) : 5;
 
     const lastStart = cycles[cycles.length - 1].start;
     const startD = parseDate(lastStart);
@@ -852,30 +1002,29 @@
     const ovulation = addDays(nextPeriod, -14);
     const fertile = [];
     for (let i = -5; i <= 1; i++) fertile.push(fmt(addDays(ovulation, i)));
-
     return { cycles, avgCycle, avgPeriod, lastStart, nextPeriod, ovulation, fertile };
   }
 
-  /* ---------- CALENDRIER ---------- */
+  /* ============ CALENDAR ============ */
   let currentDate = new Date();
   let selectedDate = fmt(new Date());
-
-  const monthNames = ['Janvier','Février','Mars','Avril','Mai','Juin',
-    'Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+  const monthNames = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
   const dayNames = ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
 
+  function resetUIState() {
+    currentDate = new Date();
+    selectedDate = fmt(new Date());
+  }
+
   function renderCalendar() {
-    const grid = $('#calGrid');
-    if (!grid) return;
-    const y = currentDate.getFullYear();
-    const m = currentDate.getMonth();
+    const grid = $('#calGrid'); if (!grid) return;
+    const y = currentDate.getFullYear(), m = currentDate.getMonth();
     $('#monthLabel').textContent = `${monthNames[m]} ${y}`;
 
     let html = dayNames.map(d => `<div class="cal-day-name">${d}</div>`).join('');
     const firstDay = new Date(y, m, 1);
-    let startDay = firstDay.getDay() === 0 ? 6 : firstDay.getDay() - 1;
-    const daysInMonth = new Date(y, m + 1, 0).getDate();
-
+    const startDay = firstDay.getDay() === 0 ? 6 : firstDay.getDay() - 1;
+    const daysInMonth = new Date(y, m+1, 0).getDate();
     for (let i = 0; i < startDay; i++) html += `<div class="cal-day empty"></div>`;
 
     const info = computeCycleInfo();
@@ -897,7 +1046,6 @@
       html += `<div class="${classes.join(' ')}" data-date="${dateStr}">${d}</div>`;
     }
     grid.innerHTML = html;
-
     grid.querySelectorAll('.cal-day:not(.empty)').forEach(el => {
       el.addEventListener('click', () => {
         selectedDate = el.dataset.date;
@@ -909,15 +1057,15 @@
   }
 
   $('#prevMonth').addEventListener('click', () => {
-    currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1);
+    currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth()-1, 1);
     renderCalendar();
   });
   $('#nextMonth').addEventListener('click', () => {
-    currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1);
+    currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth()+1, 1);
     renderCalendar();
   });
 
-  /* ---------- ENTRÉE JOUR ---------- */
+  /* ============ ENTRY ============ */
   function loadEntry(dateStr) {
     const e = entries[dateStr] || {};
     setSelected('#periodChips', e.period ? ['period'] : ['none']);
@@ -931,51 +1079,38 @@
   $('#saveEntry').addEventListener('click', () => {
     const dateStr = $('#entryDate').value;
     if (!dateStr) { toast('Choisis une date 🌸'); return; }
-
     const periodSel = getSelected('#periodChips');
     const moodSel = getSelected('#moodChips');
     const symptoms = getSelected('#symptomChips');
-
     entries[dateStr] = {
       period: periodSel.includes('period'),
       mood: moodSel[0] || null,
-      symptoms: symptoms,
+      symptoms,
       pain: parseInt($('#painLevel').value, 10) || 0,
       discharge: $('#discharge').value,
       note: $('#noteText').value.trim()
     };
-
-    const ok = Storage.set('entries', entries);
-    if (ok) {
-      toast('💕 Enregistré !');
-    } else {
-      showModal('⚠️ Sauvegarde impossible',
-        "Tes données n'ont pas pu être enregistrées. Utilise le bouton Exporter pour les sauvegarder manuellement.");
-    }
+    saveUserData();
+    toast('💕 Enregistré pour ' + currentUser.name);
     renderCalendar();
   });
 
-  /* ---------- TABLEAU DE BORD ---------- */
+  /* ============ DASHBOARD ============ */
   function updateDashboard() {
     const info = computeCycleInfo();
     $('#statCycle').textContent = info.cycles.length >= 2 ? info.avgCycle : '—';
     $('#statPeriod').textContent = info.cycles.length ? info.avgPeriod : '—';
     $('#statCount').textContent = info.cycles.length;
 
-    let nextDayTxt = '—';
     let progressHTML = '';
-
     if (info.nextPeriod) {
       const today = new Date(); today.setHours(0,0,0,0);
       const diff = dayDiff(today, info.nextPeriod);
-      nextDayTxt = diff > 0 ? `J-${diff}` : diff === 0 ? 'Auj.' : `J+${-diff}`;
-      $('#statNext').textContent = nextDayTxt;
-
+      $('#statNext').textContent = diff > 0 ? `J-${diff}` : diff === 0 ? 'Auj.' : `J+${-diff}`;
       const cycleDay = info.lastStart ? dayDiff(parseDate(info.lastStart), today) + 1 : 1;
       const pct = Math.min(100, Math.max(0, (cycleDay / info.avgCycle) * 100));
       const circumference = 2 * Math.PI * 28;
       const offset = circumference - (pct / 100) * circumference;
-
       progressHTML = `
         <div class="progress-ring">
           <div class="ring">
@@ -987,9 +1122,8 @@
                 </linearGradient>
               </defs>
               <circle class="bg" cx="35" cy="35" r="28"/>
-              <circle class="fg" cx="35" cy="35" r="28"
-                stroke-dasharray="${circumference}"
-                stroke-dashoffset="${offset}"/>
+              <circle class="fg" cx="35" cy="35" r="28" stroke="url(#grad)"
+                stroke-dasharray="${circumference}" stroke-dashoffset="${offset}"/>
             </svg>
             <div class="ring-label">J${cycleDay}</div>
           </div>
@@ -1007,10 +1141,8 @@
     if (info.cycles.length < 1) {
       predDiv.innerHTML = `<div class="empty-msg"><span class="big">🌸</span>Enregistre tes règles pour voir les prédictions.</div>`;
     } else {
-      const nextStr = info.nextPeriod.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
-      const ovStr = info.ovulation.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
-      const fertileStart = fmt(addDays(info.ovulation, -5));
-      const fertileEnd = fmt(addDays(info.ovulation, 1));
+      const nextStr = info.nextPeriod.toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long' });
+      const ovStr = info.ovulation.toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long' });
       predDiv.innerHTML = progressHTML + `
         <p style="font-size:0.86rem;margin-bottom:10px;color:var(--rose-profond);">
           🌸 <strong>Prochaines règles :</strong><br>${nextStr}
@@ -1019,7 +1151,7 @@
           🥚 <strong>Ovulation estimée :</strong><br>${ovStr}
         </p>
         <p style="font-size:0.86rem;color:var(--rose-profond);">
-          💗 <strong>Période fertile :</strong><br>du ${fertileStart} au ${fertileEnd}
+          💗 <strong>Période fertile :</strong><br>du ${fmt(addDays(info.ovulation, -5))} au ${fmt(addDays(info.ovulation, 1))}
         </p>
       `;
     }
@@ -1036,7 +1168,7 @@
     $('#tipText').textContent = tips[new Date().getDate() % tips.length];
   }
 
-  /* ---------- HISTORIQUE ---------- */
+  /* ============ HISTORY ============ */
   function updateHistory() {
     const info = computeCycleInfo();
     const list = $('#historyList');
@@ -1044,10 +1176,9 @@
       list.innerHTML = `<div class="empty-msg"><span class="big">📜</span>Aucun cycle enregistré pour l'instant.</div>`;
       return;
     }
-    const reversed = info.cycles.slice().reverse();
-    list.innerHTML = reversed.map((c, i) => {
+    list.innerHTML = info.cycles.slice().reverse().map((c, i) => {
       const idx = info.cycles.length - i;
-      const start = parseDate(c.start).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
+      const start = parseDate(c.start).toLocaleDateString('fr-FR', { day:'numeric', month:'short', year:'numeric' });
       return `
         <div class="cycle-item">
           <div>
@@ -1060,12 +1191,12 @@
     }).join('');
   }
 
-  /* ---------- JOURNAL ---------- */
+  /* ============ JOURNAL ============ */
   $('#saveJournal').addEventListener('click', () => {
     const txt = $('#journalText').value.trim();
     if (!txt) { toast('Écris quelque chose 🌸'); return; }
     journal.unshift({ id: Date.now(), date: new Date().toISOString(), text: txt });
-    Storage.set('journal', journal);
+    saveUserData();
     $('#journalText').value = '';
     renderJournal();
     toast('💌 Ajouté au journal');
@@ -1078,100 +1209,45 @@
       return;
     }
     list.innerHTML = journal.map(j => {
-      const d = new Date(j.date).toLocaleDateString('fr-FR', {
-        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
-      });
-      const safe = j.text.replace(/</g, '&lt;').replace(/\n/g, '<br>');
+      const d = new Date(j.date).toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+      const safe = j.text.replace(/</g,'&lt;').replace(/\n/g,'<br>');
       return `<div class="journal-entry">
         <div class="meta">
           <span>${d}</span>
-          <button class="delete" data-id="${j.id}" title="Supprimer">🗑️</button>
+          <button class="delete" data-id="${j.id}">🗑️</button>
         </div>
         <div>${safe}</div>
       </div>`;
     }).join('');
-
     list.querySelectorAll('.delete').forEach(btn => {
       btn.addEventListener('click', () => {
         const id = parseInt(btn.dataset.id, 10);
         journal = journal.filter(j => j.id !== id);
-        Storage.set('journal', journal);
+        saveUserData();
         renderJournal();
         toast('Entrée supprimée');
       });
     });
   }
 
-  /* ---------- EXPORT / IMPORT / EFFACER ---------- */
-  $('#exportBtn').addEventListener('click', () => {
-    const data = {
-      version: 1,
-      exportedAt: new Date().toISOString(),
-      entries,
-      journal
-    };
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `pink-diary-${fmt(new Date())}.json`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    toast('📤 Export téléchargé');
-  });
-
-  $('#importBtn').addEventListener('click', () => $('#importFile').click());
-
-  $('#importFile').addEventListener('change', (e) => {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        const data = JSON.parse(reader.result);
-        if (!data || typeof data !== 'object') throw new Error('Format invalide');
-        if (data.entries && typeof data.entries === 'object') entries = data.entries;
-        if (Array.isArray(data.journal)) journal = data.journal;
-        Storage.set('entries', entries);
-        Storage.set('journal', journal);
-        renderCalendar();
-        updateDashboard();
-        renderJournal();
-        toast('📥 Données importées');
-      } catch (err) {
-        showModal('⚠️ Import impossible', 'Le fichier ne semble pas valide.');
-      }
-    };
-    reader.readAsText(file);
-    e.target.value = '';
-  });
-
-  $('#clearBtn').addEventListener('click', () => {
-    showModal('🗑️ Tout effacer ?',
-      'Toutes tes données (calendrier, journal) seront définitivement supprimées.',
-      () => {
-        entries = {};
-        journal = [];
-        Storage.set('entries', entries);
-        Storage.set('journal', journal);
-        renderCalendar();
-        updateDashboard();
-        renderJournal();
-        toast('Données effacées');
-      });
-  });
-
-  /* ---------- INITIALISATION ---------- */
+  /* ============ INIT ============ */
   function init() {
-    createPetals();
-    $('#entryDate').value = selectedDate;
-    loadEntry(selectedDate);
-    renderCalendar();
-    updateDashboard();
-    renderJournal();
-    updateHistory();
+    const session = restoreSession();
+    if (session) {
+      // Recharger les données du user pour vérifier qu'il existe encore
+      const users = Storage.get('users', {});
+      const user = users[session.email];
+      if (user) {
+        currentUser = { id: user.id, name: user.name, email: user.email };
+        enterApp(currentUser);
+        return;
+      } else {
+        setSession(null);
+      }
+    }
+    // Sinon → écran de connexion
+    $('#authScreen').classList.remove('hidden');
+    $('#app').classList.add('hidden');
   }
 
   if (document.readyState === 'loading') {
