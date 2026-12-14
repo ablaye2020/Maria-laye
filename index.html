@@ -3,693 +3,1484 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="theme-color" content="#f4a8b8" />
-<title>Pink Diary by Mariama 🤍</title>
+<meta name="theme-color" content="#ec8ea4" />
+<title>Pink Diary by Mariama 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --rose-poudre: #f8d7da;
-    --rose-clair: #fdeef0;
-    --rose-moyen: #f4a8b8;
-    --rose-fonce: #c96a86;
-    --rose-profond: #8a3d55;
-    --or: #d4a574;
+    --rose-1: #fff5f8;
+    --rose-2: #fde8ee;
+    --rose-3: #f9c5d1;
+    --rose-4: #ec8ea4;
+    --rose-5: #b86482;
+    --rose-6: #8b3d5c;
+    --or-1: #f4d5a0;
+    --or-2: #d4a574;
+    --or-3: #b8860b;
+    --texte: #4a3540;
+    --texte-doux: #8a6d76;
     --blanc: #ffffff;
-    --gris-doux: #f9f6f7;
-    --texte: #4a3a40;
-    --ombre: 0 8px 32px rgba(201,106,134,0.18);
-    --ombre-forte: 0 12px 40px rgba(201,106,134,0.28);
-    --glass: rgba(255,255,255,0.75);
-    --danger: #c94c5c;
+    --glass: rgba(255, 255, 255, 0.7);
+    --ombre: 0 8px 32px rgba(236, 142, 164, 0.18);
+    --ombre-forte: 0 12px 40px rgba(184, 100, 130, 0.25);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   html { scroll-behavior: smooth; }
   body {
-    font-family: 'Segoe UI', -apple-system, 'Helvetica Neue', sans-serif;
-    background: linear-gradient(135deg, #fff0f3 0%, #fdeef0 40%, #ffe4ec 70%, #fff8fa 100%);
+    font-family: 'Quicksand', -apple-system, sans-serif;
+    background: linear-gradient(160deg, #fff0f5 0%, #fde8ee 30%, #fff5f8 60%, #fef2f6 100%);
     background-attachment: fixed;
-    color: var(--texte); min-height: 100vh; line-height: 1.5;
+    color: var(--texte);
+    min-height: 100vh;
+    line-height: 1.6;
     overflow-x: hidden;
+    position: relative;
   }
 
-  /* ============ AUTH SCREEN ============ */
-  #authScreen {
-    position: fixed; inset: 0; z-index: 500;
-    background: linear-gradient(135deg, #fdeef0, #fff8fa, #ffe4ec);
-    display: flex; align-items: center; justify-content: center;
-    padding: 20px; overflow-y: auto;
-  }
-  #authScreen.hidden { display: none; }
-  .auth-box {
-    background: white; border-radius: 28px;
-    padding: 32px 26px; max-width: 400px; width: 100%;
-    box-shadow: 0 20px 60px rgba(201,106,134,0.35);
-    border: 1px solid var(--rose-poudre);
-    position: relative; overflow: hidden;
-    animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-  .auth-box::before {
-    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
-    background: linear-gradient(90deg, var(--rose-poudre), var(--rose-moyen), var(--rose-fonce), var(--rose-moyen), var(--rose-poudre));
-  }
-  @keyframes popIn {
-    from { transform: scale(0.9); opacity: 0; }
-    to { transform: scale(1); opacity: 1; }
-  }
-  .auth-logo {
-    text-align: center; margin-bottom: 18px;
-  }
-  .auth-logo .flower {
-    font-size: 3rem; display: block;
-    animation: float 3s ease-in-out infinite;
-  }
-  @keyframes float {
-    0%,100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
-  }
-  .auth-logo h1 {
-    font-size: 1.4rem; color: var(--rose-profond);
-    font-weight: 600; margin-top: 8px;
-  }
-  .auth-logo p {
-    font-size: 0.82rem; color: var(--rose-fonce);
-    margin-top: 4px;
-  }
-  .auth-tabs {
-    display: flex; background: var(--rose-clair);
-    border-radius: 14px; padding: 4px; margin: 20px 0 18px;
-  }
-  .auth-tabs button {
-    flex: 1; border: none; background: none;
-    padding: 10px; border-radius: 11px;
-    cursor: pointer; font-size: 0.85rem;
-    font-weight: 600; color: var(--rose-fonce);
-    transition: all 0.25s;
-  }
-  .auth-tabs button.active {
-    background: white; color: var(--rose-profond);
-    box-shadow: 0 2px 8px rgba(201,106,134,0.2);
-  }
-  .auth-form { display: none; }
-  .auth-form.active { display: block; animation: fadeIn 0.3s; }
-  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-  .auth-form label {
-    display: block; font-size: 0.78rem;
-    color: var(--rose-fonce); margin: 12px 0 6px;
-    font-weight: 600;
-  }
-  .auth-form label:first-of-type { margin-top: 0; }
-  .auth-form input {
-    width: 100%; padding: 12px 14px;
-    border-radius: 14px; border: 1.5px solid var(--rose-poudre);
-    font-family: inherit; font-size: 0.9rem;
-    background: var(--gris-doux); color: var(--texte);
-    transition: all 0.2s;
-  }
-  .auth-form input:focus {
-    outline: none; border-color: var(--rose-moyen);
-    background: white;
-    box-shadow: 0 0 0 3px rgba(244,168,184,0.25);
-  }
-  .auth-form button[type="submit"] {
-    width: 100%; margin-top: 18px;
-    background: linear-gradient(135deg, var(--rose-moyen), var(--rose-fonce));
-    color: white; border: none; padding: 14px;
-    border-radius: 15px; font-weight: 600;
-    cursor: pointer; font-size: 0.92rem;
-    box-shadow: 0 6px 18px rgba(201,106,134,0.35);
-    transition: all 0.2s;
-  }
-  .auth-form button[type="submit"]:active { transform: scale(0.97); }
-  .auth-error {
-    background: #ffe4e8; color: var(--danger);
-    padding: 10px 14px; border-radius: 12px;
-    font-size: 0.8rem; margin-top: 12px;
-    display: none; border-left: 3px solid var(--danger);
-  }
-  .auth-error.show { display: block; animation: shake 0.4s; }
-  @keyframes shake {
-    0%,100% { transform: translateX(0); }
-    25% { transform: translateX(-4px); }
-    75% { transform: translateX(4px); }
-  }
-  .auth-note {
-    font-size: 0.72rem; color: var(--rose-fonce);
-    text-align: center; margin-top: 16px;
-    opacity: 0.8; line-height: 1.5;
-  }
-
-  /* ============ APP ============ */
-  #app.hidden { display: none; }
-
-  .petals {
-    position: fixed; inset: 0; pointer-events: none;
-    z-index: 0; overflow: hidden;
+  /* ===== PETALES QUI TOMBENT ===== */
+  #petals {
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 1;
+    overflow: hidden;
   }
   .petal {
     position: absolute; top: -10%;
-    font-size: 18px; opacity: 0.5;
-    animation: fall linear infinite; user-select: none;
+    font-size: 20px;
+    animation: fall linear infinite;
+    user-select: none;
+    filter: drop-shadow(0 2px 4px rgba(236,142,164,0.25));
   }
   @keyframes fall {
-    0% { transform: translateY(-10vh) translateX(0) rotate(0deg); }
-    100% { transform: translateY(110vh) translateX(40px) rotate(360deg); }
+    0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.7; }
+    90% { opacity: 0.7; }
+    100% { transform: translateY(110vh) translateX(60px) rotate(720deg); opacity: 0; }
   }
 
-  header {
-    background: linear-gradient(135deg, #f4a8b8 0%, #c96a86 60%, #a84d6a 100%);
-    color: white; padding: 24px 20px 20px;
-    text-align: center; box-shadow: var(--ombre-forte);
-    border-radius: 0 0 36px 36px;
-    position: relative; overflow: hidden; z-index: 2;
+  /* ===== ECRAN DE BIENVENUE ===== */
+  #welcome {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 30px 24px;
+    position: relative; z-index: 2;
+    background: radial-gradient(circle at 25% 15%, #fde8ee 0%, transparent 55%),
+                radial-gradient(circle at 75% 85%, #fbe4ea 0%, transparent 55%),
+                linear-gradient(180deg, #fff8fa, #fef0f4);
   }
-  header::before {
-    content: ""; position: absolute; inset: 0;
-    background: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.25), transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.15), transparent 50%);
+  #welcome.hidden { display: none; }
+  .welcome-box {
+    max-width: 440px; width: 100%; text-align: center;
+    animation: appear 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
-  .user-bar {
-    display: flex; justify-content: space-between;
-    align-items: center; position: relative;
-    margin-bottom: 8px;
+  @keyframes appear {
+    from { opacity: 0; transform: translateY(30px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
   }
-  .user-greeting {
-    font-size: 0.82rem; opacity: 0.95;
-    text-align: left;
-  }
-  .user-greeting strong {
-    display: block; font-size: 1.05rem;
-    font-weight: 600; margin-top: 2px;
-  }
-  .logout-btn {
-    background: rgba(255,255,255,0.22);
-    border: none; color: white;
-    padding: 8px 14px; border-radius: 20px;
-    font-size: 0.75rem; font-weight: 600;
-    cursor: pointer; backdrop-filter: blur(10px);
-    transition: all 0.2s;
-    display: flex; align-items: center; gap: 5px;
-  }
-  .logout-btn:active { transform: scale(0.95); background: rgba(255,255,255,0.35); }
-  header h1 {
-    font-size: 1.35rem; font-weight: 600;
-    letter-spacing: 0.5px; position: relative;
-    text-shadow: 0 2px 8px rgba(0,0,0,0.15);
-    margin-top: 6px;
-  }
-  header p { font-size: 0.82rem; opacity: 0.95; margin-top: 4px; position: relative; }
 
-  nav {
-    display: flex; justify-content: space-around;
-    background: var(--glass); backdrop-filter: blur(20px);
+  /* TITRE ANIMÉ SPECTACULAIRE */
+  .title-wrap {
+    position: relative;
+    display: inline-block;
+    padding: 8px 20px;
+    margin-bottom: 16px;
+  }
+  .title-wrap .sparkle {
+    position: absolute;
+    font-size: 1.2rem;
+    animation: sparkle 2s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .title-wrap .sparkle.s1 { top: -8px; left: -12px; animation-delay: 0s; }
+  .title-wrap .sparkle.s2 { top: 4px; right: -16px; animation-delay: 0.5s; }
+  .title-wrap .sparkle.s3 { bottom: -4px; left: 10%; animation-delay: 1s; }
+  .title-wrap .sparkle.s4 { bottom: 0; right: 15%; animation-delay: 1.5s; }
+  @keyframes sparkle {
+    0%, 100% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.2) rotate(180deg); }
+  }
+
+  .main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1;
+    background: linear-gradient(90deg,
+      #ec8ea4 0%, #f4d5a0 20%, #b86482 40%,
+      #f4d5a0 60%, #ec8ea4 80%, #b86482 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s linear infinite;
+    position: relative;
+    display: inline-block;
+    text-shadow: 0 4px 20px rgba(236, 142, 164, 0.3);
+  }
+  @keyframes shimmer {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
+  .main-title::after {
+    content: "";
+    position: absolute;
+    bottom: -8px; left: 20%; right: 20%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--or-2), transparent);
+    animation: underlinePulse 2s ease-in-out infinite;
+  }
+  @keyframes underlinePulse {
+    0%, 100% { transform: scaleX(0.6); opacity: 0.5; }
+    50% { transform: scaleX(1); opacity: 1; }
+  }
+
+  .byline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--rose-5);
+    margin-top: 8px;
+    letter-spacing: 1px;
+    animation: fadeInSlow 2s ease 0.5s both;
+  }
+  @keyframes fadeInSlow {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .welcome-flower {
+    font-size: 4rem;
+    animation: gentle 4s ease-in-out infinite;
+    display: inline-block;
+    filter: drop-shadow(0 6px 14px rgba(236,142,164,0.4));
+  }
+  @keyframes gentle {
+    0%, 100% { transform: translateY(0) rotate(-6deg) scale(1); }
+    50% { transform: translateY(-10px) rotate(6deg) scale(1.05); }
+  }
+  .welcome-box > p {
+    font-size: 0.95rem; color: var(--texte-doux);
+    margin-top: 18px; line-height: 1.7;
+  }
+
+  .name-input-wrap {
+    margin-top: 34px;
+    background: var(--glass);
+    backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    margin: -18px 15px 0; padding: 8px 5px;
-    border-radius: 22px; box-shadow: var(--ombre);
-    position: relative; z-index: 3;
-    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 24px;
+    padding: 26px 22px;
+    box-shadow: var(--ombre-forte);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    position: relative;
+    overflow: hidden;
   }
-  nav button {
-    background: none; border: none;
-    padding: 8px 6px; font-size: 0.68rem;
-    color: var(--texte); cursor: pointer;
-    border-radius: 14px;
-    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    flex: 1; display: flex; flex-direction: column;
-    align-items: center; gap: 3px; font-weight: 500;
+  .name-input-wrap::before {
+    content: "";
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--rose-3), var(--or-2), var(--rose-4), var(--or-2), var(--rose-3));
+    background-size: 200% auto;
+    animation: shimmer 3s linear infinite;
   }
-  nav button .emoji { font-size: 1.25rem; transition: transform 0.3s; }
-  nav button.active {
-    background: linear-gradient(135deg, var(--rose-moyen), var(--rose-fonce));
-    color: white; transform: translateY(-3px);
-    box-shadow: 0 6px 16px rgba(201,106,134,0.4);
+  .name-input-wrap label {
+    display: block; font-size: 0.9rem;
+    color: var(--rose-5); margin-bottom: 12px;
+    font-weight: 600;
   }
-  nav button.active .emoji { transform: scale(1.15) rotate(-8deg); }
+  .name-input-wrap input {
+    width: 100%; padding: 16px 18px;
+    border-radius: 16px;
+    border: 2px solid var(--rose-2);
+    font-size: 1.05rem; font-family: inherit;
+    background: var(--rose-1);
+    color: var(--texte);
+    text-align: center;
+    transition: all 0.3s;
+    font-weight: 500;
+  }
+  .name-input-wrap input:focus {
+    outline: none;
+    border-color: var(--rose-3);
+    background: var(--blanc);
+    box-shadow: 0 0 0 4px rgba(249, 197, 209, 0.35);
+  }
+  .name-input-wrap button {
+    width: 100%; margin-top: 16px;
+    padding: 16px;
+    border-radius: 16px; border: none;
+    background: linear-gradient(135deg, var(--rose-3), var(--rose-4), var(--rose-5));
+    background-size: 200% auto;
+    color: white; font-size: 1rem;
+    font-weight: 600; cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 6px 20px rgba(236, 142, 164, 0.5);
+    transition: all 0.3s;
+    letter-spacing: 0.3px;
+  }
+  .name-input-wrap button:hover {
+    background-position: right center;
+    transform: translateY(-2px);
+  }
+  .name-input-wrap button:active {
+    transform: scale(0.97);
+  }
+  .welcome-note {
+    font-size: 0.78rem; color: var(--texte-doux);
+    margin-top: 22px; line-height: 1.6;
+  }
 
-  main { padding: 25px 15px 100px; max-width: 520px; margin: 0 auto; position: relative; z-index: 1; }
-  .panel { display: none; }
-  .panel.active { display: block; animation: slideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
-  @keyframes slideUp {
+  /* ===== APPLICATION ===== */
+  #app.hidden { display: none; }
+  #app {
+    padding-bottom: 100px;
+    animation: appear 0.7s ease;
+    position: relative; z-index: 2;
+  }
+
+  /* HEADER ÉLÉGANT */
+  .header {
+    padding: 36px 24px 28px;
+    text-align: center;
+    position: relative;
+    background: linear-gradient(180deg, rgba(253,232,238,0.6) 0%, transparent 100%);
+    overflow: hidden;
+  }
+  .header::before {
+    content: "";
+    position: absolute;
+    top: -50%; left: 50%;
+    transform: translateX(-50%);
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(249,197,209,0.4), transparent 70%);
+    pointer-events: none;
+    animation: pulseGlow 4s ease-in-out infinite;
+  }
+  @keyframes pulseGlow {
+    0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.6; }
+    50% { transform: translateX(-50%) scale(1.15); opacity: 1; }
+  }
+
+  .header-user {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 9px 16px;
+    border-radius: 30px;
+    box-shadow: 0 4px 14px rgba(236, 142, 164, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    font-size: 0.85rem;
+    color: var(--rose-5);
+    font-weight: 600;
+    margin-bottom: 18px;
+    position: relative;
+  }
+  .header-user button {
+    background: none; border: none;
+    color: var(--texte-doux);
+    font-size: 0.72rem; cursor: pointer;
+    padding: 4px 10px; border-radius: 12px;
+    font-family: inherit; font-weight: 600;
+    transition: all 0.2s;
+  }
+  .header-user button:hover { background: var(--rose-2); color: var(--rose-5); }
+
+  .header-title-wrap {
+    position: relative;
+    display: inline-block;
+    padding: 4px 16px;
+  }
+  .header-title-wrap .sparkle {
+    position: absolute; font-size: 0.9rem;
+    animation: sparkle 2.5s ease-in-out infinite;
+  }
+  .header-title-wrap .sparkle.s1 { top: -4px; left: -6px; }
+  .header-title-wrap .sparkle.s2 { bottom: -2px; right: -8px; animation-delay: 1.2s; }
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    background: linear-gradient(90deg,
+      #ec8ea4 0%, #f4d5a0 25%, #b86482 50%, #f4d5a0 75%, #ec8ea4 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 4s linear infinite;
+  }
+  .header-byline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--rose-5);
+    margin-top: 2px;
+    letter-spacing: 0.5px;
+  }
+  .header > p {
+    font-size: 0.85rem; color: var(--texte-doux);
+    margin-top: 10px;
+    position: relative;
+  }
+
+  /* ONGLETS */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    padding: 0 16px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: relative; z-index: 3;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button {
+    flex-shrink: 0;
+    padding: 11px 20px;
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 24px;
+    font-size: 0.85rem;
+    color: var(--texte-doux);
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(236, 142, 164, 0.1);
+  }
+  .tabs button.active {
+    background: linear-gradient(135deg, var(--rose-3), var(--rose-4), var(--rose-5));
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 6px 18px rgba(236, 142, 164, 0.4);
+    transform: translateY(-2px);
+  }
+
+  /* CONTENU */
+  .content { padding: 0 16px; max-width: 480px; margin: 0 auto; }
+  .page { display: none; }
+  .page.active { display: block; animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+  @keyframes fadeUp {
     from { opacity: 0; transform: translateY(16px); }
     to { opacity: 1; transform: translateY(0); }
   }
-  .card {
-    background: white; border-radius: 22px;
-    padding: 20px; margin-bottom: 15px;
+  .box {
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 24px;
+    padding: 22px;
+    margin-bottom: 16px;
     box-shadow: var(--ombre);
-    border: 1px solid var(--rose-clair);
-    position: relative; overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    position: relative;
+    overflow: hidden;
   }
-  .card::before {
-    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-    background: linear-gradient(90deg, var(--rose-poudre), var(--rose-moyen), var(--rose-poudre));
+  .box::before {
+    content: "";
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--rose-3), var(--or-2), var(--rose-4), var(--or-2), var(--rose-3));
+    background-size: 200% auto;
+    animation: shimmer 4s linear infinite;
   }
-  .card h2 {
-    font-size: 1rem; color: var(--rose-fonce);
-    margin-bottom: 14px; display: flex;
-    align-items: center; gap: 8px; font-weight: 600;
-  }
-
-  .cal-header {
-    display: flex; justify-content: space-between;
-    align-items: center; margin-bottom: 14px;
-  }
-  .cal-header h3 { color: var(--rose-profond); font-size: 1.1rem; font-weight: 600; }
-  .cal-nav {
-    background: var(--rose-clair); border: none;
-    width: 36px; height: 36px; border-radius: 50%;
-    cursor: pointer; color: var(--rose-fonce);
-    font-size: 1.2rem; display: flex;
-    align-items: center; justify-content: center;
-    transition: all 0.2s;
-    box-shadow: 0 2px 8px rgba(201,106,134,0.15);
-  }
-  .cal-nav:hover, .cal-nav:active {
-    background: var(--rose-moyen); color: white; transform: scale(0.95);
-  }
-  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
-  .cal-day-name {
-    text-align: center; font-size: 0.68rem;
-    color: var(--rose-fonce); font-weight: 600;
-    padding: 6px 0; text-transform: uppercase; letter-spacing: 0.3px;
-  }
-  .cal-day {
-    aspect-ratio: 1; display: flex;
-    align-items: center; justify-content: center;
-    border-radius: 14px; font-size: 0.85rem;
-    cursor: pointer; transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-    background: var(--gris-doux); position: relative;
-    border: 1.5px solid transparent; font-weight: 500;
-  }
-  .cal-day:hover:not(.empty) { transform: scale(1.1); z-index: 1; }
-  .cal-day.empty { background: transparent; cursor: default; }
-  .cal-day.today { border-color: var(--rose-fonce); font-weight: 700; box-shadow: 0 0 0 3px rgba(201,106,134,0.15); }
-  .cal-day.period { background: linear-gradient(135deg, var(--rose-fonce), var(--rose-profond)); color: white; box-shadow: 0 4px 12px rgba(201,106,134,0.4); }
-  .cal-day.fertile { background: linear-gradient(135deg, var(--rose-clair), var(--rose-poudre)); color: var(--rose-profond); }
-  .cal-day.ovulation { background: linear-gradient(135deg, #ffd700, #f4b400); color: #8a6d00; font-weight: 700; box-shadow: 0 4px 12px rgba(255,215,0,0.4); }
-  .cal-day.predicted {
-    background: repeating-linear-gradient(45deg, var(--rose-poudre), var(--rose-poudre) 5px, white 5px, white 10px);
-    color: var(--rose-profond); border: 1.5px dashed var(--rose-fonce);
-  }
-  .cal-day.selected { box-shadow: 0 0 0 3px var(--rose-moyen), 0 4px 12px rgba(201,106,134,0.3); transform: scale(1.05); }
-  .legend {
-    display: flex; flex-wrap: wrap; gap: 12px;
-    margin-top: 14px; font-size: 0.72rem;
-    padding-top: 12px; border-top: 1px dashed var(--rose-poudre);
-  }
-  .legend span { display: flex; align-items: center; gap: 6px; color: var(--rose-profond); }
-  .legend i { width: 14px; height: 14px; border-radius: 5px; display: inline-block; }
-
-  label {
-    display: block; font-size: 0.78rem;
-    color: var(--rose-fonce); margin: 14px 0 6px;
-    font-weight: 600; letter-spacing: 0.3px;
-  }
-  label:first-of-type { margin-top: 0; }
-  select, input[type="date"], textarea {
-    width: 100%; padding: 12px 14px;
-    border-radius: 14px; border: 1.5px solid var(--rose-poudre);
-    font-family: inherit; font-size: 0.9rem;
-    background: var(--gris-doux); color: var(--texte);
-    transition: all 0.2s;
-  }
-  select:focus, input:focus, textarea:focus {
-    outline: none; border-color: var(--rose-moyen);
-    background: white;
-    box-shadow: 0 0 0 3px rgba(244,168,184,0.2);
-  }
-  textarea { min-height: 85px; resize: vertical; line-height: 1.5; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-  .chip {
-    padding: 8px 14px; border-radius: 22px;
-    background: var(--rose-clair); color: var(--rose-fonce);
-    font-size: 0.78rem; cursor: pointer;
-    border: 1.5px solid transparent;
-    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-    user-select: none; font-weight: 500;
-  }
-  .chip:active { transform: scale(0.95); }
-  .chip.selected {
-    background: linear-gradient(135deg, var(--rose-moyen), var(--rose-fonce));
-    color: white; border-color: var(--rose-fonce);
-    box-shadow: 0 4px 12px rgba(201,106,134,0.35);
-    transform: scale(1.05);
-  }
-  .btn {
-    background: linear-gradient(135deg, var(--rose-moyen), var(--rose-fonce));
-    color: white; border: none; padding: 14px 20px;
-    border-radius: 16px; font-weight: 600;
-    cursor: pointer; width: 100%;
-    margin-top: 18px; font-size: 0.92rem;
-    transition: all 0.2s;
-    box-shadow: 0 6px 18px rgba(201,106,134,0.35);
+  .box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--rose-5);
+    margin-bottom: 16px;
+    font-weight: 700;
+    display: flex; align-items: center; gap: 10px;
     letter-spacing: 0.3px;
   }
-  .btn:active { transform: scale(0.97); }
-  .btn.danger {
-    background: linear-gradient(135deg, #e08b9b, var(--danger));
-    box-shadow: 0 6px 18px rgba(201,76,92,0.35);
+
+  /* CALENDRIER */
+  .cal-header {
+    display: flex; justify-content: space-between;
+    align-items: center; margin-bottom: 18px;
+  }
+  .cal-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; color: var(--rose-5); font-weight: 700;
+  }
+  .cal-header button {
+    width: 40px; height: 40px;
+    border-radius: 50%; border: none;
+    background: linear-gradient(135deg, var(--rose-2), var(--rose-3));
+    color: var(--rose-5);
+    font-size: 1.3rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-family: inherit;
+    box-shadow: 0 3px 10px rgba(236,142,164,0.2);
+  }
+  .cal-header button:hover { transform: scale(1.1); }
+  .cal-header button:active {
+    transform: scale(0.92);
+    background: var(--rose-4); color: white;
+  }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+  .cal-day-name {
+    text-align: center; font-size: 0.72rem;
+    color: var(--texte-doux);
+    padding: 8px 0;
+    font-weight: 600;
+  }
+  .cal-day {
+    aspect-ratio: 1;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 14px;
+    font-size: 0.9rem;
+    color: var(--texte);
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    font-weight: 500;
+  }
+  .cal-day:active:not(.empty) { transform: scale(0.9); }
+  .cal-day.empty { cursor: default; }
+  .cal-day.today {
+    background: var(--rose-2);
+    color: var(--rose-5);
+    font-weight: 700;
+    box-shadow: inset 0 0 0 1.5px var(--rose-3);
+  }
+  .cal-day.selected {
+    background: linear-gradient(135deg, var(--rose-3), var(--rose-4));
+    color: white;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(236, 142, 164, 0.5);
+    transform: scale(1.08);
+  }
+  .cal-day.period {
+    background: linear-gradient(135deg, var(--rose-4), var(--rose-5));
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 3px 10px rgba(184, 100, 130, 0.4);
+  }
+  .cal-day.period.selected {
+    box-shadow: 0 0 0 3px var(--rose-3), 0 6px 18px rgba(184, 100, 130, 0.5);
+    transform: scale(1.08);
+  }
+  .cal-day.fertile {
+    background: var(--rose-2);
+    color: var(--rose-5);
+  }
+  .cal-day.ovulation {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    color: var(--or-3);
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(212, 165, 116, 0.4);
+  }
+  .cal-day.predicted {
+    border: 1.5px dashed var(--rose-4);
+    color: var(--rose-5);
+  }
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 14px;
+    margin-top: 16px; padding-top: 16px;
+    border-top: 1px dashed var(--rose-2);
+    font-size: 0.75rem;
+    color: var(--texte-doux);
+  }
+  .legend span { display: flex; align-items: center; gap: 6px; }
+  .legend i {
+    width: 14px; height: 14px; border-radius: 5px;
+    display: inline-block;
   }
 
-  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  /* BOUTONS RAPIDES */
+  .quick-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .quick-btn {
+    padding: 16px 12px;
+    border-radius: 18px;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex; align-items: center; justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 14px rgba(236, 142, 164, 0.25);
+  }
+  .quick-btn.period {
+    background: linear-gradient(135deg, var(--rose-4), var(--rose-5));
+    color: white;
+  }
+  .quick-btn.clear {
+    background: white;
+    color: var(--rose-5);
+    border: 1.5px solid var(--rose-3);
+  }
+  .quick-btn:hover { transform: translateY(-2px); }
+  .quick-btn:active { transform: scale(0.95); }
+  .quick-btn.active {
+    box-shadow: 0 0 0 3px var(--or-1), 0 6px 20px rgba(236, 142, 164, 0.4);
+  }
+
+  /* CHAMPS */
+  .field { margin-bottom: 20px; }
+  .field-label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--rose-5);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  select, textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 2px solid var(--rose-2);
+    background: var(--rose-1);
+    color: var(--texte);
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: all 0.25s;
+    font-weight: 500;
+  }
+  select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--rose-3);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(249, 197, 209, 0.3);
+  }
+  textarea {
+    min-height: 90px;
+    resize: vertical;
+    line-height: 1.6;
+  }
+
+  /* CHIPS */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    padding: 10px 16px;
+    border-radius: 20px;
+    background: var(--rose-1);
+    color: var(--rose-5);
+    font-size: 0.85rem;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    user-select: none;
+    font-weight: 600;
+  }
+  .chip:hover { background: var(--rose-2); }
+  .chip:active { transform: scale(0.94); }
+  .chip.selected {
+    background: linear-gradient(135deg, var(--rose-3), var(--rose-4));
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(236, 142, 164, 0.4);
+    transform: scale(1.04);
+  }
+
+  /* BOUTON PRINCIPAL */
+  .main-btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: 18px;
+    border: none;
+    background: linear-gradient(135deg, var(--rose-3), var(--rose-4), var(--rose-5));
+    background-size: 200% auto;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 6px 20px rgba(236, 142, 164, 0.5);
+    transition: all 0.3s;
+    margin-top: 8px;
+    letter-spacing: 0.3px;
+  }
+  .main-btn:hover { background-position: right center; transform: translateY(-2px); }
+  .main-btn:active { transform: scale(0.97); }
+
+  /* STATS */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
   .stat {
-    background: linear-gradient(135deg, var(--rose-clair) 0%, white 100%);
-    border-radius: 18px; padding: 16px 12px;
-    text-align: center; border: 1px solid var(--rose-poudre);
-    transition: transform 0.3s;
-    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, var(--rose-1), var(--rose-2));
+    border-radius: 18px;
+    padding: 18px 14px;
+    text-align: center;
+    border: 1px solid var(--rose-2);
+    position: relative;
+    overflow: hidden;
   }
   .stat::after {
-    content: ""; position: absolute; top: -20px; right: -20px;
+    content: "";
+    position: absolute; top: -20px; right: -20px;
     width: 60px; height: 60px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(244,168,184,0.3), transparent 70%);
+    background: radial-gradient(circle, rgba(249,197,209,0.4), transparent 70%);
   }
-  .stat .value { font-size: 1.8rem; font-weight: 700; color: var(--rose-fonce); line-height: 1.1; }
-  .stat .label {
-    font-size: 0.68rem; color: var(--rose-profond);
-    margin-top: 6px; text-transform: uppercase;
-    letter-spacing: 0.5px; font-weight: 600;
+  .stat-value {
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--rose-5);
+    line-height: 1.1;
+    font-family: 'Playfair Display', serif;
   }
-
-  .progress-ring {
-    display: flex; align-items: center; gap: 16px;
-    padding: 16px; background: var(--rose-clair);
-    border-radius: 18px; margin-bottom: 12px;
-  }
-  .ring { width: 70px; height: 70px; position: relative; flex-shrink: 0; }
-  .ring svg { transform: rotate(-90deg); }
-  .ring circle { fill: none; stroke-width: 8; stroke-linecap: round; }
-  .ring .bg { stroke: var(--rose-poudre); }
-  .ring .fg { transition: stroke-dashoffset 0.8s; }
-  .ring-label {
-    position: absolute; inset: 0;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 0.75rem; font-weight: 700; color: var(--rose-fonce);
-  }
-  .progress-info h4 { color: var(--rose-profond); font-size: 0.9rem; margin-bottom: 3px; }
-  .progress-info p { font-size: 0.75rem; color: var(--rose-fonce); }
-
-  .cycle-item {
-    display: flex; justify-content: space-between;
-    align-items: center; padding: 14px;
-    background: linear-gradient(135deg, var(--gris-doux), white);
-    border-radius: 16px; margin-bottom: 10px;
-    font-size: 0.85rem;
-    border: 1px solid var(--rose-clair);
-  }
-  .cycle-item .date { color: var(--rose-profond); font-weight: 600; font-size: 0.9rem; }
-  .cycle-item .duration { color: var(--rose-fonce); font-size: 0.75rem; margin-top: 3px; }
-  .cycle-badge {
-    background: var(--rose-moyen); color: white;
-    padding: 4px 10px; border-radius: 12px;
-    font-size: 0.7rem; font-weight: 600;
+  .stat-label {
+    font-size: 0.72rem;
+    color: var(--texte-doux);
+    margin-top: 6px;
+    letter-spacing: 0.3px;
+    font-weight: 600;
   }
 
-  .journal-entry {
-    background: linear-gradient(135deg, var(--rose-clair), white);
-    border-left: 4px solid var(--rose-moyen);
-    border-radius: 14px; padding: 14px;
-    margin-bottom: 12px; font-size: 0.88rem;
-    line-height: 1.55; position: relative;
+  /* PROGRESSION */
+  .progress {
+    padding: 18px;
+    background: var(--rose-1);
+    border-radius: 18px;
+    margin-bottom: 14px;
   }
-  .journal-entry .meta {
-    font-size: 0.7rem; color: var(--rose-fonce);
-    margin-bottom: 6px; font-weight: 600;
+  .progress-label {
     display: flex; justify-content: space-between;
     align-items: center;
+    font-size: 0.85rem;
+    color: var(--rose-5);
+    margin-bottom: 10px;
+    font-weight: 600;
   }
-  .journal-entry .delete {
-    background: none; border: none;
-    color: var(--rose-fonce); cursor: pointer;
-    font-size: 0.9rem; padding: 4px;
-    border-radius: 8px; transition: all 0.2s;
+  .progress-bar {
+    height: 10px;
+    background: var(--rose-2);
+    border-radius: 10px;
+    overflow: hidden;
   }
-  .journal-entry .delete:active { background: var(--rose-poudre); transform: scale(0.9); }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--rose-3), var(--rose-4), var(--or-2));
+    border-radius: 10px;
+    transition: width 1s ease;
+  }
 
-  .empty-msg {
-    text-align: center; padding: 32px 10px;
-    color: var(--rose-fonce); font-size: 0.85rem; opacity: 0.85;
+  /* PREDICTIONS */
+  .pred-item {
+    padding: 14px 16px;
+    background: var(--rose-1);
+    border-radius: 14px;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    color: var(--texte);
+    display: flex;
+    align-items: center;
+    gap: 12px;
   }
-  .empty-msg .big {
-    font-size: 2.8rem; display: block; margin-bottom: 10px;
-    animation: bounce 2s ease-in-out infinite;
+  .pred-item .emoji { font-size: 1.4rem; }
+  .pred-item strong {
+    display: block;
+    color: var(--rose-5);
+    font-size: 0.75rem;
+    margin-bottom: 2px;
+    font-weight: 700;
+  }
+
+  /* HISTORIQUE */
+  .cycle-row {
+    display: flex; justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    background: var(--rose-1);
+    border-radius: 14px;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+  }
+  .cycle-row .label {
+    color: var(--rose-5);
+    font-weight: 700;
+    font-size: 0.75rem;
+  }
+  .cycle-row .date {
+    color: var(--texte);
+    margin-top: 2px;
+  }
+  .cycle-row .days {
+    background: linear-gradient(135deg, var(--rose-3), var(--rose-4));
+    color: white;
+    padding: 6px 14px;
+    border-radius: 14px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(236,142,164,0.3);
+  }
+
+  /* JOURNAL */
+  .journal-card {
+    background: linear-gradient(135deg, var(--rose-1), white);
+    border-left: 4px solid var(--rose-3);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .journal-card .date {
+    font-size: 0.72rem;
+    color: var(--rose-5);
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .journal-card .text {
+    font-size: 0.92rem;
+    color: var(--texte);
+    line-height: 1.6;
+  }
+  .journal-card .del {
+    background: none; border: none;
+    color: var(--texte-doux);
+    cursor: pointer; font-size: 0.9rem;
+    padding: 4px 8px;
+    border-radius: 8px;
+    transition: all 0.2s;
+  }
+  .journal-card .del:hover {
+    background: var(--rose-2);
+    color: var(--rose-5);
+  }
+
+  /* EMPTY */
+  .empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--texte-doux);
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+  .empty .big {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 12px;
+    opacity: 0.7;
+    animation: bounce 2.5s ease-in-out infinite;
   }
   @keyframes bounce {
-    0%,100% { transform: translateY(0); }
+    0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-8px); }
   }
 
+  /* ===== GUIDE "COMMENT ÇA MARCHE" ===== */
+  .guide-section {
+    margin-bottom: 18px;
+  }
+  .guide-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--rose-5);
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .guide-section p {
+    font-size: 0.88rem;
+    color: var(--texte);
+    margin-bottom: 10px;
+    line-height: 1.7;
+  }
+  .guide-section .highlight {
+    background: var(--rose-1);
+    padding: 12px 16px;
+    border-left: 3px solid var(--rose-4);
+    border-radius: 12px;
+    font-size: 0.86rem;
+    color: var(--rose-6);
+    margin: 10px 0;
+    font-weight: 500;
+  }
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .timeline-item {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 12px 14px;
+    background: var(--rose-1);
+    border-radius: 14px;
+  }
+  .timeline-item .num {
+    background: linear-gradient(135deg, var(--rose-3), var(--rose-4));
+    color: white;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    box-shadow: 0 3px 8px rgba(236,142,164,0.35);
+  }
+  .timeline-item .txt {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--texte);
+  }
+  .phase-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .phase-card {
+    padding: 14px 12px;
+    border-radius: 14px;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .phase-card .emoji { font-size: 1.5rem; display: block; margin-bottom: 6px; }
+  .phase-card.regles { background: linear-gradient(135deg, var(--rose-3), var(--rose-4)); color: white; }
+  .phase-card.fertile { background: var(--rose-2); color: var(--rose-5); }
+  .phase-card.ovu { background: linear-gradient(135deg, #fef3c7, #fde68a); color: var(--or-3); }
+  .phase-card.luteale { background: var(--rose-1); color: var(--texte-doux); }
+
+  .faq-item {
+    padding: 14px 16px;
+    background: var(--rose-1);
+    border-radius: 14px;
+    margin-bottom: 10px;
+  }
+  .faq-item .q {
+    font-weight: 700;
+    color: var(--rose-5);
+    font-size: 0.88rem;
+    margin-bottom: 6px;
+  }
+  .faq-item .a {
+    font-size: 0.85rem;
+    color: var(--texte);
+    line-height: 1.6;
+  }
+
+  /* TOAST */
   .toast {
-    position: fixed; bottom: 100px; left: 50%;
-    transform: translateX(-50%) translateY(30px);
-    background: linear-gradient(135deg, var(--rose-fonce), var(--rose-profond));
-    color: white; padding: 14px 24px; border-radius: 30px;
-    font-size: 0.85rem; opacity: 0;
-    pointer-events: none;
+    position: fixed; bottom: 30px; left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: linear-gradient(135deg, var(--rose-4), var(--rose-5));
+    color: white;
+    padding: 14px 26px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    box-shadow: 0 8px 28px rgba(184, 100, 130, 0.5);
+    opacity: 0;
     transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-    box-shadow: 0 8px 28px rgba(201,106,134,0.5);
-    z-index: 1000; font-weight: 500;
+    z-index: 1000;
+    pointer-events: none;
   }
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-  footer {
-    text-align: center; font-size: 0.7rem;
-    color: var(--rose-fonce); padding: 15px 15px 100px;
-    opacity: 0.75; position: relative; z-index: 1;
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
   }
 
-  .modal-bg {
+  /* CONFIRMATION */
+  .confirm-overlay {
     position: fixed; inset: 0;
-    background: rgba(138,61,85,0.5);
+    background: rgba(91, 66, 73, 0.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: none;
+    align-items: center; justify-content: center;
+    padding: 20px; z-index: 999;
+  }
+  .confirm-overlay.show { display: flex; animation: fadeIn 0.25s; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .confirm-box {
+    background: white;
+    border-radius: 24px;
+    padding: 28px 24px;
+    max-width: 360px; width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    animation: pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+  }
+  .confirm-box::before {
+    content: "";
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--rose-3), var(--or-2), var(--rose-4));
+  }
+  @keyframes pop {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .confirm-box h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--rose-5);
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+  }
+  .confirm-box p {
+    font-size: 0.9rem;
+    color: var(--texte-doux);
+    margin-bottom: 22px;
+    line-height: 1.6;
+  }
+  .confirm-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .confirm-btns button {
+    padding: 13px;
+    border-radius: 14px;
+    border: none;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .confirm-btns .cancel {
+    background: var(--rose-1);
+    color: var(--rose-5);
+  }
+  .confirm-btns .ok {
+    background: linear-gradient(135deg, var(--rose-3), var(--rose-4));
+    color: white;
+  }
+  .confirm-btns button:active { transform: scale(0.95); }
+
+  /* ===== INFO BULLE CALENDRIER ===== */
+  .info-overlay {
+    position: fixed; inset: 0;
+    background: rgba(91, 66, 73, 0.4);
     backdrop-filter: blur(6px);
-    display: none; align-items: center; justify-content: center;
-    z-index: 999; padding: 20px;
+    -webkit-backdrop-filter: blur(6px);
+    display: none;
+    align-items: center; justify-content: center;
+    padding: 20px; z-index: 998;
   }
-  .modal-bg.show { display: flex; animation: fadeIn 0.3s; }
-  .modal {
-    background: white; border-radius: 22px;
-    padding: 24px; max-width: 400px; width: 100%;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-    animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  .info-overlay.show { display: flex; animation: fadeIn 0.25s; }
+  .info-box {
+    background: white;
+    border-radius: 22px;
+    padding: 22px;
+    max-width: 340px; width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    animation: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    text-align: center;
   }
-  .modal h3 { color: var(--rose-profond); margin-bottom: 12px; font-size: 1.05rem; }
-  .modal p { font-size: 0.85rem; margin-bottom: 16px; line-height: 1.5; }
-  .modal-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .modal .btn { margin-top: 0; padding: 12px; font-size: 0.85rem; }
+  .info-box .info-emoji {
+    font-size: 2.5rem; margin-bottom: 10px;
+    display: block;
+  }
+  .info-box h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--rose-5);
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+  }
+  .info-box p {
+    font-size: 0.85rem;
+    color: var(--texte);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .info-box button {
+    background: linear-gradient(135deg, var(--rose-3), var(--rose-4));
+    color: white;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 14px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.88rem;
+    transition: all 0.2s;
+  }
+  .info-box button:active { transform: scale(0.95); }
 
   @media (max-width: 380px) {
-    header h1 { font-size: 1.15rem; }
-    .stat .value { font-size: 1.5rem; }
-    nav button { font-size: 0.62rem; }
+    .main-title { font-size: 2.4rem; }
+    .header-title { font-size: 1.5rem; }
+    .stat-value { font-size: 1.5rem; }
   }
 </style>
 </head>
 <body>
 
-<!-- ============ AUTH SCREEN ============ -->
-<div id="authScreen">
-  <div class="auth-box">
-    <div class="auth-logo">
-      <span class="flower">🌸</span>
-      <h1>Pink Diary</h1>
-      <p>Ton petit univers intime 💕</p>
+<div id="petals"></div>
+
+<!-- ===== ECRAN DE BIENVENUE ===== -->
+<div id="welcome">
+  <div class="welcome-box">
+    <span class="welcome-flower">🌸</span>
+    <div class="title-wrap">
+      <span class="sparkle s1">✨</span>
+      <span class="sparkle s2">💫</span>
+      <span class="sparkle s3">✨</span>
+      <span class="sparkle s4">🌟</span>
+      <div class="main-title">Pink Diary</div>
+    </div>
+    <div class="byline">by Mariama 🤍</div>
+
+    <p>Ton petit espace doux pour prendre soin de toi,<br>suivre ton cycle et noter ton humeur.</p>
+
+    <div class="name-input-wrap">
+      <label>💕 Comment tu t'appelles ?</label>
+      <input type="text" id="nameInput" placeholder="Ton prénom" maxlength="20" autocomplete="off" />
+      <button id="startBtn">Commencer 🌷</button>
     </div>
 
-    <div class="auth-tabs">
-      <button class="active" data-tab="login">Connexion</button>
-      <button data-tab="signup">Inscription</button>
-    </div>
-
-    <form class="auth-form active" id="loginForm">
-      <label>Email</label>
-      <input type="email" id="loginEmail" required autocomplete="email" />
-      <label>Mot de passe</label>
-      <input type="password" id="loginPassword" required autocomplete="current-password" />
-      <div class="auth-error" id="loginError"></div>
-      <button type="submit">Se connecter 💗</button>
-    </form>
-
-    <form class="auth-form" id="signupForm">
-      <label>Prénom</label>
-      <input type="text" id="signupName" required maxlength="30" autocomplete="given-name" />
-      <label>Email</label>
-      <input type="email" id="signupEmail" required autocomplete="email" />
-      <label>Mot de passe (6 caractères min.)</label>
-      <input type="password" id="signupPassword" required minlength="6" autocomplete="new-password" />
-      <label>Confirmer le mot de passe</label>
-      <input type="password" id="signupPassword2" required minlength="6" autocomplete="new-password" />
-      <div class="auth-error" id="signupError"></div>
-      <button type="submit">Créer mon compte 🌸</button>
-    </form>
-
-    <p class="auth-note">
-      🔒 Tes données restent privées sur cet appareil.<br>
-      Chaque compte a son propre espace isolé.
+    <p class="welcome-note">
+      🔒 Tes données restent privées sur ton appareil.<br>
+      Chaque prénom a son propre espace.
     </p>
   </div>
 </div>
 
-<!-- ============ APP ============ -->
+<!-- ===== APPLICATION ===== -->
 <div id="app" class="hidden">
-  <div class="petals" id="petals"></div>
 
-  <header>
-    <div class="user-bar">
-      <div class="user-greeting">
-        <span>Bonjour,</span>
-        <strong id="userName">—</strong>
-      </div>
-      <button class="logout-btn" id="logoutBtn">
-        <span>🚪</span> Déconnexion
-      </button>
+  <div class="header">
+    <div class="header-user">
+      <span id="userDisplay">🌸</span>
+      <button id="changeUser">Changer</button>
     </div>
-    <h1>🌸 Pink Diary 🤍</h1>
-    <p>Mon petit univers, mon cycle, mon bien-être</p>
-  </header>
+    <div class="header-title-wrap">
+      <span class="sparkle s1">✨</span>
+      <span class="sparkle s2">💫</span>
+      <div class="header-title">Pink Diary</div>
+    </div>
+    <div class="header-byline">by Mariama 🤍</div>
+    <p>Mon cycle, mon bien-être 💕</p>
+  </div>
 
-  <nav>
-    <button class="active" data-panel="calendar"><span class="emoji">📅</span>Calendrier</button>
-    <button data-panel="dashboard"><span class="emoji">📊</span>Tableau</button>
-    <button data-panel="history"><span class="emoji">📜</span>Historique</button>
-    <button data-panel="journal"><span class="emoji">📖</span>Journal</button>
-  </nav>
+  <div class="tabs">
+    <button class="active" data-page="calendar">📅 Calendrier</button>
+    <button data-page="dashboard">📊 Statistiques</button>
+    <button data-page="history">📜 Historique</button>
+    <button data-page="journal">📖 Journal</button>
+    <button data-page="guide">💡 Comment ça marche</button>
+  </div>
 
-  <main>
-    <section class="panel active" id="calendar">
-      <div class="card">
+  <div class="content">
+
+    <!-- CALENDRIER -->
+    <div class="page active" id="page-calendar">
+      <div class="box">
         <div class="cal-header">
-          <button class="cal-nav" id="prevMonth">‹</button>
-          <h3 id="monthLabel">Mois</h3>
-          <button class="cal-nav" id="nextMonth">›</button>
+          <button id="prevMonth">‹</button>
+          <h3 id="monthLabel">—</h3>
+          <button id="nextMonth">›</button>
         </div>
         <div class="cal-grid" id="calGrid"></div>
         <div class="legend">
-          <span><i style="background:var(--rose-fonce)"></i>Règles</span>
-          <span><i style="background:var(--rose-poudre)"></i>Fertile</span>
-          <span><i style="background:#ffd700"></i>Ovulation</span>
-          <span><i style="background:repeating-linear-gradient(45deg,var(--rose-poudre),var(--rose-poudre) 4px,white 4px,white 8px);border:1px dashed var(--rose-fonce)"></i>Prévu</span>
+          <span><i style="background:var(--rose-4)"></i>Règles</span>
+          <span><i style="background:var(--rose-2)"></i>Fertile</span>
+          <span><i style="background:#fef3c7"></i>Ovulation</span>
+          <span><i style="border:1.5px dashed var(--rose-4)"></i>Prévu</span>
         </div>
+        <p style="font-size:0.75rem;color:var(--texte-doux);text-align:center;margin-top:12px;font-style:italic;">
+          💡 Astuce : touche un jour pour voir ce qu'il signifie
+        </p>
       </div>
 
-      <div class="card">
-        <h2>✍️ Noter ce jour</h2>
-        <label>Date</label>
-        <input type="date" id="entryDate" />
+      <div class="box">
+        <h2>✍️ Noter cette journée</h2>
 
-        <label>État du jour</label>
-        <div class="chips" id="periodChips">
-          <span class="chip" data-val="period">🩸 Règles</span>
-          <span class="chip" data-val="none">✨ Rien de spécial</span>
+        <div class="quick-actions">
+          <button class="quick-btn period" id="togglePeriod">🩸 Règles</button>
+          <button class="quick-btn clear" id="clearDay">✨ Rien</button>
         </div>
 
-        <label>Humeur</label>
-        <div class="chips" id="moodChips">
-          <span class="chip" data-val="heureuse">😊 Heureuse</span>
-          <span class="chip" data-val="triste">😢 Triste</span>
-          <span class="chip" data-val="irritable">😠 Irritable</span>
-          <span class="chip" data-val="fatiguee">😴 Fatiguée</span>
-          <span class="chip" data-val="anxieuse">😰 Anxieuse</span>
-          <span class="chip" data-val="calme">😌 Calme</span>
+        <div class="field">
+          <label class="field-label">Mon humeur</label>
+          <div class="chips" id="moodChips">
+            <span class="chip" data-val="heureuse">😊 Heureuse</span>
+            <span class="chip" data-val="calme">😌 Calme</span>
+            <span class="chip" data-val="fatiguee">😴 Fatiguée</span>
+            <span class="chip" data-val="triste">😢 Triste</span>
+            <span class="chip" data-val="irritable">😠 Irritable</span>
+            <span class="chip" data-val="anxieuse">😰 Anxieuse</span>
+          </div>
         </div>
 
-        <label>Symptômes</label>
-        <div class="chips" id="symptomChips">
-          <span class="chip" data-val="crampes">Crampes</span>
-          <span class="chip" data-val="maux-tete">Maux de tête</span>
-          <span class="chip" data-val="ballonnements">Ballonnements</span>
-          <span class="chip" data-val="nausees">Nausées</span>
-          <span class="chip" data-val="sensibilite">Seins sensibles</span>
-          <span class="chip" data-val="acne">Acné</span>
-          <span class="chip" data-val="fringales">Fringales</span>
+        <div class="field">
+          <label class="field-label">Mes symptômes</label>
+          <div class="chips" id="symptomChips">
+            <span class="chip" data-val="crampes">Crampes</span>
+            <span class="chip" data-val="maux-tete">Maux de tête</span>
+            <span class="chip" data-val="ballonnements">Ballonnements</span>
+            <span class="chip" data-val="nausees">Nausées</span>
+            <span class="chip" data-val="sensibilite">Seins sensibles</span>
+            <span class="chip" data-val="acne">Acné</span>
+          </div>
         </div>
 
-        <label>Douleur (0 à 5)</label>
-        <select id="painLevel">
-          <option value="0">0 — Aucune</option>
-          <option value="1">1 — Légère</option>
-          <option value="2">2 — Modérée</option>
-          <option value="3">3 — Gênante</option>
-          <option value="4">4 — Forte</option>
-          <option value="5">5 — Très forte</option>
-        </select>
+        <div class="field">
+          <label class="field-label">Ma douleur</label>
+          <select id="painLevel">
+            <option value="0">Aucune douleur</option>
+            <option value="1">Légère</option>
+            <option value="2">Modérée</option>
+            <option value="3">Gênante</option>
+            <option value="4">Forte</option>
+            <option value="5">Très forte</option>
+          </select>
+        </div>
 
-        <label>Pertes vaginales</label>
-        <select id="discharge">
-          <option value="aucune">Aucune</option>
-          <option value="blanches">Blanches / crémeuses</option>
-          <option value="claires">Claires / liquides</option>
-          <option value="filantes">Filantes (comme du blanc d'œuf)</option>
-          <option value="jaunes">Jaunâtres</option>
-          <option value="brunes">Brunâtres</option>
-        </select>
+        <div class="field">
+          <label class="field-label">Mes pertes</label>
+          <select id="discharge">
+            <option value="aucune">Aucune</option>
+            <option value="blanches">Blanches</option>
+            <option value="claires">Claires</option>
+            <option value="filantes">Filantes</option>
+            <option value="jaunes">Jaunâtres</option>
+            <option value="brunes">Brunâtres</option>
+          </select>
+        </div>
 
-        <label>Note personnelle</label>
-        <textarea id="noteText" placeholder="Comment te sens-tu aujourd'hui ? 💕"></textarea>
+        <div class="field">
+          <label class="field-label">Un petit mot 💕</label>
+          <textarea id="noteText" placeholder="Comment te sens-tu aujourd'hui ?"></textarea>
+        </div>
 
-        <button class="btn" id="saveEntry">💾 Enregistrer cette journée</button>
+        <button class="main-btn" id="saveEntry">💾 Enregistrer</button>
       </div>
-    </section>
+    </div>
 
-    <section class="panel" id="dashboard">
-      <div class="card">
+    <!-- STATISTIQUES -->
+    <div class="page" id="page-dashboard">
+      <div class="box">
         <h2>📊 Mes statistiques</h2>
         <div class="stats-grid">
           <div class="stat">
-            <div class="value" id="statCycle">—</div>
-            <div class="label">Cycle moyen (j)</div>
+            <div class="stat-value" id="statCycle">—</div>
+            <div class="stat-label">Cycle moyen (j)</div>
           </div>
           <div class="stat">
-            <div class="value" id="statPeriod">—</div>
-            <div class="label">Règles moy. (j)</div>
+            <div class="stat-value" id="statPeriod">—</div>
+            <div class="stat-label">Règles moy. (j)</div>
           </div>
           <div class="stat">
-            <div class="value" id="statCount">0</div>
-            <div class="label">Cycles suivis</div>
+            <div class="stat-value" id="statCount">0</div>
+            <div class="stat-label">Cycles suivis</div>
           </div>
           <div class="stat">
-            <div class="value" id="statNext">—</div>
-            <div class="label">Prochaines règles</div>
+            <div class="stat-value" id="statNext">—</div>
+            <div class="stat-label">Prochaines règles</div>
           </div>
         </div>
       </div>
-      <div class="card">
+
+      <div class="box">
         <h2>💗 Prédictions</h2>
         <div id="predictions"></div>
       </div>
-      <div class="card">
-        <h2>🎀 Conseil du jour</h2>
-        <p id="tipText" style="font-size:0.88rem;color:var(--rose-profond);line-height:1.6;"></p>
-      </div>
-    </section>
+    </div>
 
-    <section class="panel" id="history">
-      <div class="card">
-        <h2>📜 Historique des cycles</h2>
+    <!-- HISTORIQUE -->
+    <div class="page" id="page-history">
+      <div class="box">
+        <h2>📜 Mes cycles</h2>
         <div id="historyList"></div>
       </div>
-    </section>
+    </div>
 
-    <section class="panel" id="journal">
-      <div class="card">
-        <h2>📖 Journal de bien-être</h2>
-        <textarea id="journalText" placeholder="Écris ce que tu ressens, tes pensées, tes petites victoires... 💕"></textarea>
-        <button class="btn" id="saveJournal">💌 Ajouter au journal</button>
+    <!-- JOURNAL -->
+    <div class="page" id="page-journal">
+      <div class="box">
+        <h2>📖 Mon journal</h2>
+        <div class="field">
+          <textarea id="journalText" placeholder="Écris ce que tu ressens, tes pensées... 💕"></textarea>
+        </div>
+        <button class="main-btn" id="saveJournal">💌 Ajouter</button>
       </div>
-      <div class="card">
+      <div class="box">
         <h2>💭 Mes entrées</h2>
         <div id="journalList"></div>
       </div>
-    </section>
+    </div>
 
-    <footer>Pink Diary 💕 — Ton espace privé, rien qu'à toi.</footer>
-  </main>
+    <!-- GUIDE COMPLET -->
+    <div class="page" id="page-guide">
+
+      <div class="box">
+        <h2>🌷 Les 4 phases de ton cycle</h2>
+        <p style="font-size:0.9rem;color:var(--texte);margin-bottom:14px;">
+          Un cycle menstruel dure en moyenne <strong>28 jours</strong>. Il se divise en 4 phases :
+        </p>
+
+        <div class="phase-visual">
+          <div class="phase-card regles">
+            <span class="emoji">🩸</span>
+            Règles
+            <div style="font-size:0.7rem;font-weight:400;margin-top:4px;opacity:0.9;">Jours 1 à 5</div>
+          </div>
+          <div class="phase-card fertile">
+            <span class="emoji">🌸</span>
+            Fertile
+            <div style="font-size:0.7rem;font-weight:400;margin-top:4px;opacity:0.9;">Jours 9 à 15</div>
+          </div>
+          <div class="phase-card ovu">
+            <span class="emoji">🥚</span>
+            Ovulation
+            <div style="font-size:0.7rem;font-weight:400;margin-top:4px;opacity:0.9;">Jour 14</div>
+          </div>
+          <div class="phase-card luteale">
+            <span class="emoji">🌙</span>
+            Phase lutéale
+            <div style="font-size:0.7rem;font-weight:400;margin-top:4px;opacity:0.9;">Jours 15 à 28</div>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <h3>🩸 Jour 1 = Premier jour des règles</h3>
+          <p>C'est <strong>le point de départ</strong> de ton cycle. Tout se calcule à partir de là.</p>
+          <div class="highlight">
+            💡 Si tes règles commencent le 1er mars → ton cycle commence le 1er mars
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <h3>🥚 L'ovulation = ~14 jours AVANT les règles suivantes</h3>
+          <p>C'est le moment où tu peux tomber enceinte. Le site le calcule en <strong>reculant de 14 jours</strong> depuis la date prévue de tes prochaines règles.</p>
+        </div>
+
+        <div class="guide-section">
+          <h3>💗 La période fertile = 6 jours autour de l'ovulation</h3>
+          <p>C'est la fenêtre où tu es fertile :</p>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="num">-5</div>
+              <div class="txt"><strong>5 jours avant</strong> l'ovulation (les spermatozoïdes peuvent vivre jusqu'à 5 jours)</div>
+            </div>
+            <div class="timeline-item">
+              <div class="num">0</div>
+              <div class="txt"><strong>Le jour de l'ovulation</strong> 🥚</div>
+            </div>
+            <div class="timeline-item">
+              <div class="num">+1</div>
+              <div class="txt"><strong>1 jour après</strong> (l'ovule vit environ 24h)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>🎯 Comment le site calcule tout ça</h2>
+
+        <div class="guide-section">
+          <h3>Étape 1 — Tu enregistres tes règles 🩸</h3>
+          <p>Quand tu cliques sur <strong>"Règles"</strong> pour une journée (par exemple le 1er mars), le site note que c'est un jour de règles.</p>
+          <div class="highlight">
+            📅 1er mars → Règles<br>
+            📅 2 mars → Règles<br>
+            📅 3 mars → Règles<br>
+            📅 4 mars → Règles<br>
+            📅 5 mars → Règles
+          </div>
+          <p>Le site <strong>regroupe automatiquement</strong> ces jours qui se suivent en <strong>un seul bloc</strong> = ton cycle n°1.</p>
+        </div>
+
+        <div class="guide-section">
+          <h3>Étape 2 — Le site compte la durée de tes règles</h3>
+          <div class="highlight">
+            Début : 1er mars<br>
+            Fin : 5 mars<br>
+            <strong>Durée : 5 jours</strong>
+          </div>
+          <p>Le site retient : "Ce cycle avait 5 jours de règles".</p>
+        </div>
+
+        <div class="guide-section">
+          <h3>Étape 3 — Tu recommences le mois suivant</h3>
+          <p>Tes règles suivantes arrivent le 29 mars. Tu les enregistres. Le site crée <strong>ton cycle n°2</strong>.</p>
+        </div>
+
+        <div class="guide-section">
+          <h3>Étape 4 — Le site calcule la DURÉE de ton cycle</h3>
+          <p>Il a maintenant <strong>2 dates de début</strong> :</p>
+          <div class="highlight">
+            Cycle 1 : début 1er mars<br>
+            Cycle 2 : début 29 mars<br>
+            <strong>Durée : 28 jours</strong>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <h3>Étape 5 — Le site calcule ta MOYENNE</h3>
+          <p>Plus tu enregistres de cycles, plus le site devient précis :</p>
+          <div class="highlight">
+            Cycle 1 : 28 jours<br>
+            Cycle 2 : 30 jours<br>
+            Cycle 3 : 27 jours<br>
+            Cycle 4 : 29 jours<br>
+            <strong>Moyenne : 28 jours</strong>
+          </div>
+          <p>C'est ce que tu vois dans <strong>"Cycle moyen"</strong> sur le tableau de bord 📊</p>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>🔮 Comment le site prédit tes prochaines règles</h2>
+        <div class="highlight" style="font-size:0.95rem;text-align:center;">
+          Prochaines règles =<br>
+          <strong>Dernier début de règles + Durée moyenne du cycle</strong>
+        </div>
+        <p style="margin-top:14px;">
+          <strong>Exemple concret :</strong> Tu as commencé tes dernières règles le <strong>1er novembre</strong>. Ton cycle moyen est de <strong>28 jours</strong>.
+        </p>
+        <div class="highlight">
+          1er novembre + 28 jours = <strong>29 novembre</strong><br>
+          👉 Le site prédit tes prochaines règles le 29 novembre.
+        </div>
+        <p>Sur le calendrier, les jours <strong>29, 30 novembre + 1er, 2, 3 décembre</strong> apparaissent avec des <strong>hachures roses</strong> = "règles prévues".</p>
+      </div>
+
+      <div class="box">
+        <h2>🥚 Comment le site prédit ton ovulation</h2>
+        <p>La règle médicale : l'ovulation a lieu <strong>14 jours AVANT les prochaines règles</strong> (constante biologique).</p>
+        <div class="highlight">
+          Prochaines règles : 29 novembre<br>
+          Ovulation = 29 novembre - 14 jours = <strong>15 novembre</strong>
+        </div>
+        <p>Sur le calendrier, le <strong>15 novembre</strong> apparaît en <strong>jaune doré</strong> ✨</p>
+      </div>
+
+      <div class="box">
+        <h2>💗 Comment le site calcule ta période fertile</h2>
+        <p>La période fertile dure <strong>6 jours</strong> autour de l'ovulation :</p>
+        <div class="highlight">
+          Ovulation : 15 novembre<br>
+          Période fertile :<br>
+          ✅ 10 nov (J-5)<br>
+          ✅ 11 nov (J-4)<br>
+          ✅ 12 nov (J-3)<br>
+          ✅ 13 nov (J-2)<br>
+          ✅ 14 nov (J-1)<br>
+          🥚 15 nov (OVULATION)<br>
+          ✅ 16 nov (J+1)<br>
+          <strong>Du 10 au 16 novembre</strong>
+        </div>
+        <p>Sur le calendrier, ces jours apparaissent en <strong>rose clair</strong> 🌸</p>
+      </div>
+
+      <div class="box">
+        <h2>🎨 Ce que tu vois sur ton calendrier</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="num" style="background: linear-gradient(135deg, var(--rose-4), var(--rose-5));">🩸</div>
+            <div class="txt"><strong>Rose foncé</strong> → Jour de règles confirmé</div>
+          </div>
+          <div class="timeline-item">
+            <div class="num" style="background: var(--rose-2); color: var(--rose-5);">🌸</div>
+            <div class="txt"><strong>Rose clair</strong> → Période fertile</div>
+          </div>
+          <div class="timeline-item">
+            <div class="num" style="background: #fef3c7; color: #b8860b;">🥚</div>
+            <div class="txt"><strong>Jaune doré</strong> → Ovulation estimée</div>
+          </div>
+          <div class="timeline-item">
+            <div class="num" style="background: repeating-linear-gradient(45deg, var(--rose-3), var(--rose-3) 3px, white 3px, white 6px);">▨</div>
+            <div class="txt"><strong>Hachuré rose</strong> → Règles prévues (prédiction)</div>
+          </div>
+        </div>
+        <p style="margin-top:12px;font-size:0.85rem;color:var(--texte-doux);font-style:italic;text-align:center;">
+          💡 Touche n'importe quel jour du calendrier pour voir son explication !
+        </p>
+      </div>
+
+      <div class="box">
+        <h2>❓ Questions fréquentes</h2>
+
+        <div class="faq-item">
+          <div class="q">Pourquoi attendre 2 cycles pour les prédictions ?</div>
+          <div class="a">Avec 1 seul cycle, le site ne peut pas savoir si tu es régulière. 2 cycles identiques = tu es probablement régulière ✅. Plus tu enregistres, plus les prédictions sont fiables.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="q">Pourquoi mes prédictions bougent ?</div>
+          <div class="a">Chaque nouveau cycle recalcule la moyenne. Si tu passes de 28 à 29 jours de cycle moyen, toutes les prédictions se décalent d'1 jour. C'est normal, ton corps s'adapte !</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="q">Que se passe-t-il si j'oublie un jour ?</div>
+          <div class="a">Le site ne peut pas deviner ce que tu as oublié. Enregistre tes règles au fur et à mesure. Si tu oublies, clique sur le jour oublié pour le corriger.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="q">Comment le site sait que mes règles sont finies ?</div>
+          <div class="a">Il le sait quand tu arrêtes d'enregistrer des jours de règles. Si tu notes 1, 2, 3 mars comme règles puis plus rien → il comprend que le cycle de règles s'est terminé le 3 mars.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="q">Mes données sont-elles privées ?</div>
+          <div class="a">Oui 🔒 Tout reste sur ton téléphone. Chaque prénom a son propre espace. Rien n'est envoyé sur internet.</div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>💕 Pour que ça marche bien pour toi</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="num">1</div>
+            <div class="txt"><strong>Enregistre tes règles</strong> dès qu'elles commencent (le jour même)</div>
+          </div>
+          <div class="timeline-item">
+            <div class="num">2</div>
+            <div class="txt"><strong>Enregistre aussi la fin</strong> (ou juste le dernier jour)</div>
+          </div>
+          <div class="timeline-item">
+            <div class="num">3</div>
+            <div class="txt"><strong>Sois régulière</strong> : au moins 2-3 cycles pour que les prédictions soient justes</div>
+          </div>
+          <div class="timeline-item">
+            <div class="num">4</div>
+            <div class="txt"><strong>Note ton humeur et symptômes</strong> quand tu y penses</div>
+          </div>
+          <div class="timeline-item">
+            <div class="num">5</div>
+            <div class="txt"><strong>Vérifie ton calendrier</strong> de temps en temps pour voir les prédictions</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
-<div class="modal-bg" id="modalBg">
-  <div class="modal">
-    <h3 id="modalTitle">Titre</h3>
-    <p id="modalText">Message</p>
-    <div class="modal-btns" id="modalBtns"></div>
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-box">
+    <h3 id="confirmTitle">Titre</h3>
+    <p id="confirmText">Message</p>
+    <div class="confirm-btns">
+      <button class="cancel" id="confirmCancel">Annuler</button>
+      <button class="ok" id="confirmOk">Confirmer</button>
+    </div>
+  </div>
+</div>
+
+<div class="info-overlay" id="infoOverlay">
+  <div class="info-box">
+    <span class="info-emoji" id="infoEmoji">🌸</span>
+    <h4 id="infoTitle">Titre</h4>
+    <p id="infoText">Message</p>
+    <button id="infoClose">Compris 💕</button>
   </div>
 </div>
 
@@ -697,117 +1488,55 @@
 (function() {
   'use strict';
 
-  /* ============ UTILS ============ */
+  /* ===== STOCKAGE ===== */
+  const store = {
+    get(k, def) {
+      try {
+        const v = localStorage.getItem('pd_' + k);
+        return v == null ? def : JSON.parse(v);
+      } catch (e) { return def; }
+    },
+    set(k, v) {
+      try { localStorage.setItem('pd_' + k, JSON.stringify(v)); return true; }
+      catch (e) { return false; }
+    }
+  };
+
+  /* ===== UTILS ===== */
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => document.querySelectorAll(s);
-  const pad2 = (n) => String(n).padStart(2, '0');
-  const fmt = (d) => `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
-  const parseDate = (s) => { const [y,m,dd] = s.split('-').map(Number); return new Date(y, m-1, dd); };
+  const pad = (n) => String(n).padStart(2, '0');
+  const fmt = (d) => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  const parse = (s) => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
   const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
   const dayDiff = (a, b) => Math.round((b - a) / 86400000);
 
-  /* ============ SHA-256 HASH ============ */
-  async function sha256(str) {
-    const buf = new TextEncoder().encode(str);
-    const hashBuf = await crypto.subtle.digest('SHA-256', buf);
-    return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2,'0')).join('');
-  }
-
-  /* ============ STORAGE ============ */
-  const Storage = (function() {
-    let available = false;
-    const mem = {};
-    try {
-      localStorage.setItem('__t__', '1');
-      localStorage.removeItem('__t__');
-      available = true;
-    } catch (e) { console.warn('localStorage indisponible'); }
-
-    return {
-      isPersistent: () => available,
-      get(key, def) {
-        try {
-          const raw = available ? localStorage.getItem('pd_' + key) : mem['pd_' + key];
-          return raw == null ? def : JSON.parse(raw);
-        } catch (e) { return def; }
-      },
-      set(key, val) {
-        try {
-          const raw = JSON.stringify(val);
-          if (available) localStorage.setItem('pd_' + key, raw);
-          else mem['pd_' + key] = raw;
-          return true;
-        } catch (e) { console.error(e); return false; }
-      }
-    };
-  })();
-
-  /* ============ STATE ============ */
-  let currentUser = null;  // { id, name, email }
+  /* ===== ETAT ===== */
+  let userName = '';
   let entries = {};
   let journal = [];
+  let selectedDate = fmt(new Date());
+  let currentMonth = new Date();
 
-  /* ============ AUTH ============ */
-  async function getUsers() {
-    return Storage.get('users', {});
-  }
-  async function saveUsers(users) {
-    return Storage.set('users', users);
-  }
-
-  async function signup(name, email, password) {
-    const users = await getUsers();
-    const key = email.toLowerCase().trim();
-    if (users[key]) throw new Error('Cet email est déjà utilisé');
-    const passwordHash = await sha256(password);
-    const userId = 'u_' + Date.now() + '_' + Math.random().toString(36).slice(2,8);
-    users[key] = {
-      id: userId,
-      name: name.trim(),
-      email: key,
-      passwordHash,
-      createdAt: new Date().toISOString()
-    };
-    await saveUsers(users);
-    return { id: userId, name: name.trim(), email: key };
+  /* ===== PETALES ===== */
+  function createPetals() {
+    const container = $('#petals');
+    if (!container || container.dataset.filled) return;
+    container.dataset.filled = '1';
+    const emojis = ['🌸','🤍','💗','🌷','✨','🩷','🌺','💫'];
+    for (let i = 0; i < 14; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.textContent = emojis[i % emojis.length];
+      p.style.left = Math.random() * 100 + '%';
+      p.style.animationDuration = (14 + Math.random() * 14) + 's';
+      p.style.animationDelay = (Math.random() * 20) + 's';
+      p.style.fontSize = (14 + Math.random() * 14) + 'px';
+      container.appendChild(p);
+    }
   }
 
-  async function login(email, password) {
-    const users = await getUsers();
-    const key = email.toLowerCase().trim();
-    const user = users[key];
-    if (!user) throw new Error('Aucun compte avec cet email');
-    const hash = await sha256(password);
-    if (hash !== user.passwordHash) throw new Error('Mot de passe incorrect');
-    return { id: user.id, name: user.name, email: user.email };
-  }
-
-  function loadUserData(userId) {
-    entries = Storage.get('entries_' + userId, {});
-    journal = Storage.get('journal_' + userId, []);
-    if (typeof entries !== 'object' || entries === null) entries = {};
-    if (!Array.isArray(journal)) journal = [];
-  }
-
-  function saveUserData() {
-    if (!currentUser) return;
-    Storage.set('entries_' + currentUser.id, entries);
-    Storage.set('journal_' + currentUser.id, journal);
-  }
-
-  function setSession(user) {
-    currentUser = user;
-    if (user) Storage.set('session', { id: user.id, email: user.email, name: user.name });
-    else Storage.set('session', null);
-  }
-
-  function restoreSession() {
-    const s = Storage.get('session', null);
-    if (!s) return null;
-    return s;
-  }
-
-  /* ============ UI TOAST & MODAL ============ */
+  /* ===== TOAST ===== */
   function toast(msg) {
     const t = $('#toast');
     t.textContent = msg;
@@ -816,139 +1545,109 @@
     t._timer = setTimeout(() => t.classList.remove('show'), 2200);
   }
 
-  function showModal(title, text, buttons) {
-    $('#modalTitle').textContent = title;
-    $('#modalText').textContent = text;
-    const btns = $('#modalBtns');
-    btns.innerHTML = '';
-    buttons.forEach(b => {
-      const el = document.createElement('button');
-      el.className = 'btn ' + (b.class || '');
-      el.textContent = b.label;
-      el.addEventListener('click', () => {
-        $('#modalBg').classList.remove('show');
-        if (b.onClick) b.onClick();
-      });
-      btns.appendChild(el);
-    });
-    $('#modalBg').classList.add('show');
+  /* ===== CONFIRMATION ===== */
+  let confirmCb = null;
+  function askConfirm(title, text, cb) {
+    $('#confirmTitle').textContent = title;
+    $('#confirmText').textContent = text;
+    $('#confirmOverlay').classList.add('show');
+    confirmCb = cb;
+  }
+  $('#confirmCancel').addEventListener('click', () => {
+    $('#confirmOverlay').classList.remove('show');
+    confirmCb = null;
+  });
+  $('#confirmOk').addEventListener('click', () => {
+    $('#confirmOverlay').classList.remove('show');
+    if (confirmCb) confirmCb();
+    confirmCb = null;
+  });
+
+  /* ===== INFO BULLE ===== */
+  function showInfo(emoji, title, text) {
+    $('#infoEmoji').textContent = emoji;
+    $('#infoTitle').textContent = title;
+    $('#infoText').textContent = text;
+    $('#infoOverlay').classList.add('show');
+  }
+  $('#infoClose').addEventListener('click', () => {
+    $('#infoOverlay').classList.remove('show');
+  });
+  $('#infoOverlay').addEventListener('click', (e) => {
+    if (e.target.id === 'infoOverlay') $('#infoOverlay').classList.remove('show');
+  });
+
+  /* ===== UTILISATEUR ===== */
+  function loadUser(name) {
+    userName = name;
+    entries = store.get('entries_' + name, {});
+    journal = store.get('journal_' + name, []);
+    if (typeof entries !== 'object' || !entries) entries = {};
+    if (!Array.isArray(journal)) journal = [];
   }
 
-  /* ============ AUTH UI ============ */
-  $$('.auth-tabs button').forEach(btn => {
-    btn.addEventListener('click', () => {
-      $$('.auth-tabs button').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      $$('.auth-form').forEach(f => f.classList.remove('active'));
-      $('#' + btn.dataset.tab + 'Form').classList.add('active');
-    });
-  });
-
-  function showAuthError(id, msg) {
-    const el = document.getElementById(id);
-    el.textContent = msg;
-    el.classList.add('show');
-    setTimeout(() => el.classList.remove('show'), 4000);
+  function saveData() {
+    store.set('entries_' + userName, entries);
+    store.set('journal_' + userName, journal);
   }
 
-  $('#loginForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const email = $('#loginEmail').value;
-    const pwd = $('#loginPassword').value;
-    try {
-      const user = await login(email, pwd);
-      setSession(user);
-      enterApp(user);
-    } catch (err) {
-      showAuthError('loginError', err.message);
-    }
-  });
-
-  $('#signupForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const name = $('#signupName').value.trim();
-    const email = $('#signupEmail').value;
-    const pwd = $('#signupPassword').value;
-    const pwd2 = $('#signupPassword2').value;
-    if (pwd !== pwd2) { showAuthError('signupError', 'Les mots de passe ne correspondent pas'); return; }
-    if (name.length < 2) { showAuthError('signupError', 'Prénom trop court'); return; }
-    try {
-      const user = await signup(name, email, pwd);
-      setSession(user);
-      enterApp(user);
-    } catch (err) {
-      showAuthError('signupError', err.message);
-    }
-  });
-
-  $('#logoutBtn').addEventListener('click', () => {
-    showModal('Déconnexion', 'Veux-tu vraiment te déconnecter ?', [
-      { label: 'Annuler', class: '', onClick: () => {} },
-      { label: 'Oui, sortir', class: 'danger', onClick: () => {
-        setSession(null);
-        currentUser = null;
-        entries = {};
-        journal = [];
-        $('#app').classList.add('hidden');
-        $('#authScreen').classList.remove('hidden');
-        $('#loginForm').reset();
-        $('#signupForm').reset();
-        toast('À bientôt 💕');
-      }}
-    ]);
-  });
-
-  function enterApp(user) {
-    $('#authScreen').classList.add('hidden');
+  function enterApp(name) {
+    loadUser(name);
+    store.set('current_user', name);
+    $('#welcome').classList.add('hidden');
     $('#app').classList.remove('hidden');
-    $('#userName').textContent = user.name + ' 💗';
-    loadUserData(user.id);
-    createPetals();
-    resetUIState();
+    $('#userDisplay').textContent = '🌸 ' + name;
+
+    selectedDate = fmt(new Date());
+    currentMonth = new Date();
+
+    renderAll();
+  }
+
+  function renderAll() {
     renderCalendar();
+    loadSelectedDate();
     updateDashboard();
+    renderHistory();
     renderJournal();
-    updateHistory();
-    $('#entryDate').value = selectedDate;
-    loadEntry(selectedDate);
   }
 
-  /* ============ PETALS ============ */
-  function createPetals() {
-    const container = $('#petals');
-    if (!container || container.dataset.filled) return;
-    container.dataset.filled = '1';
-    const emojis = ['🌸','🤍','💗','🌷','✨','🩷'];
-    for (let i = 0; i < 12; i++) {
-      const p = document.createElement('div');
-      p.className = 'petal';
-      p.textContent = emojis[i % emojis.length];
-      p.style.left = Math.random() * 100 + '%';
-      p.style.animationDuration = (12 + Math.random() * 12) + 's';
-      p.style.animationDelay = (Math.random() * 15) + 's';
-      p.style.fontSize = (12 + Math.random() * 14) + 'px';
-      p.style.opacity = 0.3 + Math.random() * 0.4;
-      container.appendChild(p);
+  /* ===== ECRAN DE BIENVENUE ===== */
+  $('#startBtn').addEventListener('click', () => {
+    const name = $('#nameInput').value.trim();
+    if (name.length < 2) {
+      toast('Écris ton prénom 🌸');
+      return;
     }
-  }
+    enterApp(name);
+  });
+  $('#nameInput').addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') $('#startBtn').click();
+  });
 
-  /* ============ NAVIGATION ============ */
-  $$('nav button').forEach(btn => {
-    btn.addEventListener('click', () => {
-      $$('nav button').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      $$('.panel').forEach(p => p.classList.remove('active'));
-      const panel = document.getElementById(btn.dataset.panel);
-      if (panel) panel.classList.add('active');
-      if (btn.dataset.panel === 'dashboard') updateDashboard();
-      if (btn.dataset.panel === 'history') updateHistory();
-      if (btn.dataset.panel === 'journal') renderJournal();
+  /* ===== CHANGER ===== */
+  $('#changeUser').addEventListener('click', () => {
+    askConfirm('Changer de prénom', 'Tes données actuelles restent sauvegardées.', () => {
+      $('#app').classList.add('hidden');
+      $('#welcome').classList.remove('hidden');
+      $('#nameInput').value = '';
+      store.set('current_user', null);
     });
   });
 
-  /* ============ CHIPS ============ */
+  /* ===== ONGLETS ===== */
+  $$('.tabs button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $$('.tabs button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      $$('.page').forEach(p => p.classList.remove('active'));
+      $('#page-' + btn.dataset.page).classList.add('active');
+    });
+  });
+
+  /* ===== CHIPS ===== */
   function setupChips(sel, multi) {
-    const c = $(sel); if (!c) return;
+    const c = $(sel);
     c.querySelectorAll('.chip').forEach(chip => {
       chip.addEventListener('click', () => {
         if (multi) chip.classList.toggle('selected');
@@ -959,145 +1658,204 @@
       });
     });
   }
-  const getSelected = (sel) => Array.from($(sel).querySelectorAll('.chip.selected')).map(c => c.dataset.val);
-  const setSelected = (sel, vals) => $(sel).querySelectorAll('.chip').forEach(c => {
-    if (vals.includes(c.dataset.val)) c.classList.add('selected');
-    else c.classList.remove('selected');
+  const getSel = (sel) => Array.from($(sel).querySelectorAll('.chip.selected')).map(c => c.dataset.val);
+  const setSel = (sel, vals) => $(sel).querySelectorAll('.chip').forEach(c => {
+    c.classList.toggle('selected', vals.includes(c.dataset.val));
   });
-  setupChips('#periodChips', false);
   setupChips('#moodChips', false);
   setupChips('#symptomChips', true);
 
-  /* ============ CYCLES ============ */
-  function computeCycleInfo() {
-    const periodDays = Object.keys(entries)
-      .filter(d => entries[d] && entries[d].period)
-      .sort();
-    if (periodDays.length === 0) {
-      return { cycles: [], avgCycle: 28, avgPeriod: 5, lastStart: null, nextPeriod: null, ovulation: null, fertile: [] };
-    }
-    const cycles = [];
-    let current = null;
-    for (const d of periodDays) {
-      if (!current) { current = { start: d, days: [d] }; continue; }
-      const last = parseDate(current.days[current.days.length - 1]);
-      const cur = parseDate(d);
-      if (dayDiff(last, cur) <= 2) current.days.push(d);
-      else { cycles.push(current); current = { start: d, days: [d] }; }
-    }
-    if (current) cycles.push(current);
+  /* ===== CALCUL CYCLES ===== */
+  const months = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+  const days = ['L','M','M','J','V','S','D'];
 
-    const lengths = [];
-    for (let i = 1; i < cycles.length; i++) {
-      const diff = dayDiff(parseDate(cycles[i-1].start), parseDate(cycles[i].start));
-      if (diff > 15 && diff < 60) lengths.push(diff);
+  function getCycles() {
+    const pDays = Object.keys(entries).filter(d => entries[d] && entries[d].period).sort();
+    if (pDays.length === 0) return { cycles: [], avgCycle: 28, avgPeriod: 5, nextPeriod: null, ovulation: null, fertile: [] };
+
+    const cycles = [];
+    let cur = null;
+    for (const d of pDays) {
+      if (!cur) { cur = { start: d, days: [d] }; continue; }
+      const last = parse(cur.days[cur.days.length-1]);
+      const now = parse(d);
+      if (dayDiff(last, now) <= 2) cur.days.push(d);
+      else { cycles.push(cur); cur = { start: d, days: [d] }; }
     }
-    const avgCycle = lengths.length ? Math.round(lengths.reduce((a,b)=>a+b,0) / lengths.length) : 28;
+    if (cur) cycles.push(cur);
+
+    const lens = [];
+    for (let i = 1; i < cycles.length; i++) {
+      const diff = dayDiff(parse(cycles[i-1].start), parse(cycles[i].start));
+      if (diff > 15 && diff < 60) lens.push(diff);
+    }
+    const avgCycle = lens.length ? Math.round(lens.reduce((a,b)=>a+b,0) / lens.length) : 28;
     const plens = cycles.map(c => c.days.length);
     const avgPeriod = plens.length ? Math.round(plens.reduce((a,b)=>a+b,0) / plens.length) : 5;
 
-    const lastStart = cycles[cycles.length - 1].start;
-    const startD = parseDate(lastStart);
-    const nextPeriod = addDays(startD, avgCycle);
+    const lastStart = cycles[cycles.length-1].start;
+    const nextPeriod = addDays(parse(lastStart), avgCycle);
     const ovulation = addDays(nextPeriod, -14);
     const fertile = [];
     for (let i = -5; i <= 1; i++) fertile.push(fmt(addDays(ovulation, i)));
-    return { cycles, avgCycle, avgPeriod, lastStart, nextPeriod, ovulation, fertile };
+
+    return { cycles, avgCycle, avgPeriod, nextPeriod, ovulation, fertile };
   }
 
-  /* ============ CALENDAR ============ */
-  let currentDate = new Date();
-  let selectedDate = fmt(new Date());
-  const monthNames = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
-  const dayNames = ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
-
-  function resetUIState() {
-    currentDate = new Date();
-    selectedDate = fmt(new Date());
-  }
-
+  /* ===== CALENDRIER ===== */
   function renderCalendar() {
-    const grid = $('#calGrid'); if (!grid) return;
-    const y = currentDate.getFullYear(), m = currentDate.getMonth();
-    $('#monthLabel').textContent = `${monthNames[m]} ${y}`;
+    const y = currentMonth.getFullYear();
+    const m = currentMonth.getMonth();
+    $('#monthLabel').textContent = months[m] + ' ' + y;
 
-    let html = dayNames.map(d => `<div class="cal-day-name">${d}</div>`).join('');
-    const firstDay = new Date(y, m, 1);
-    const startDay = firstDay.getDay() === 0 ? 6 : firstDay.getDay() - 1;
-    const daysInMonth = new Date(y, m+1, 0).getDate();
-    for (let i = 0; i < startDay; i++) html += `<div class="cal-day empty"></div>`;
+    let html = days.map(d => `<div class="cal-day-name">${d}</div>`).join('');
 
-    const info = computeCycleInfo();
-    const todayStr = fmt(new Date());
+    const first = new Date(y, m, 1);
+    let start = first.getDay() === 0 ? 6 : first.getDay() - 1;
+    const total = new Date(y, m+1, 0).getDate();
+    for (let i = 0; i < start; i++) html += `<div class="cal-day empty"></div>`;
 
-    for (let d = 1; d <= daysInMonth; d++) {
-      const dateStr = `${y}-${pad2(m+1)}-${pad2(d)}`;
-      const classes = ['cal-day'];
-      if (dateStr === todayStr) classes.push('today');
-      if (dateStr === selectedDate) classes.push('selected');
-      if (entries[dateStr] && entries[dateStr].period) classes.push('period');
-      if (info.fertile.includes(dateStr)) classes.push('fertile');
-      if (info.ovulation && fmt(info.ovulation) === dateStr) classes.push('ovulation');
+    const info = getCycles();
+    const today = fmt(new Date());
+
+    for (let d = 1; d <= total; d++) {
+      const dateStr = `${y}-${pad(m+1)}-${pad(d)}`;
+      const cls = ['cal-day'];
+      if (dateStr === today) cls.push('today');
+      if (dateStr === selectedDate) cls.push('selected');
+      if (entries[dateStr] && entries[dateStr].period) cls.push('period');
+      if (info.fertile.includes(dateStr)) cls.push('fertile');
+      if (info.ovulation && fmt(info.ovulation) === dateStr) cls.push('ovulation');
       if (info.nextPeriod) {
         for (let i = 0; i < info.avgPeriod; i++) {
-          if (fmt(addDays(info.nextPeriod, i)) === dateStr) classes.push('predicted');
+          if (fmt(addDays(info.nextPeriod, i)) === dateStr) cls.push('predicted');
         }
       }
-      html += `<div class="${classes.join(' ')}" data-date="${dateStr}">${d}</div>`;
+      html += `<div class="${cls.join(' ')}" data-date="${dateStr}">${d}</div>`;
     }
-    grid.innerHTML = html;
-    grid.querySelectorAll('.cal-day:not(.empty)').forEach(el => {
-      el.addEventListener('click', () => {
-        selectedDate = el.dataset.date;
-        $('#entryDate').value = selectedDate;
-        loadEntry(selectedDate);
+    $('#calGrid').innerHTML = html;
+
+    // Récupérer les infos de cycle pour les info-bulles
+    const cyclesInfo = getCycles();
+
+    $$('.cal-day:not(.empty)').forEach(el => {
+      el.addEventListener('click', (e) => {
+        const dateStr = el.dataset.date;
+        const dayNum = parseInt(el.textContent, 10);
+        const dayDate = parse(dateStr);
+        const dayStr = dayDate.toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long' });
+
+        // Déterminer le type de jour
+        let emoji = '📅', title = dayStr, text = '';
+
+        if (entries[dateStr] && entries[dateStr].period) {
+          emoji = '🩸';
+          title = 'Jour de règles';
+          text = `${dayStr} — Tu as enregistré des règles ce jour-là. C'est un jour de ton cycle menstruel.`;
+        } else if (cyclesInfo.ovulation && fmt(cyclesInfo.ovulation) === dateStr) {
+          emoji = '🥚';
+          title = 'Ovulation estimée';
+          text = `${dayStr} — Le site estime que c'est ton jour d'ovulation (14 jours avant tes prochaines règles). C'est le moment le plus fertile de ton cycle.`;
+        } else if (cyclesInfo.fertile.includes(dateStr)) {
+          emoji = '🌸';
+          title = 'Période fertile';
+          text = `${dayStr} — Tu es dans ta période fertile (5 jours avant + 1 jour après l'ovulation). Les chances de conception sont plus élevées.`;
+        } else if (cyclesInfo.nextPeriod && (() => {
+          for (let i = 0; i < cyclesInfo.avgPeriod; i++) {
+            if (fmt(addDays(cyclesInfo.nextPeriod, i)) === dateStr) return true;
+          }
+          return false;
+        })()) {
+          emoji = '▨';
+          title = 'Règles prévues';
+          text = `${dayStr} — Le site prévoit que ce jour sera un jour de règles (prédiction basée sur ton cycle moyen).`;
+        } else if (dateStr === today) {
+          emoji = '✨';
+          title = 'Aujourd\'hui';
+          text = `${dayStr} — C'est aujourd'hui ! Tu peux noter ton humeur, tes symptômes et tes règles ci-dessous.`;
+        } else {
+          emoji = '💗';
+          title = dayStr;
+          text = `${dayStr} — Touche "Règles" ci-dessous pour enregistrer ce jour, ou choisis "Rien" pour indiquer que ce n'était pas un jour de règles.`;
+        }
+
+        showInfo(emoji, title, text);
+
+        // Sélectionner le jour
+        selectedDate = dateStr;
+        loadSelectedDate();
         renderCalendar();
       });
     });
   }
 
   $('#prevMonth').addEventListener('click', () => {
-    currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth()-1, 1);
+    currentMonth = new Date(currentMonth.getFullYear(), currentMonth.getMonth()-1, 1);
     renderCalendar();
   });
   $('#nextMonth').addEventListener('click', () => {
-    currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth()+1, 1);
+    currentMonth = new Date(currentMonth.getFullYear(), currentMonth.getMonth()+1, 1);
     renderCalendar();
   });
 
-  /* ============ ENTRY ============ */
-  function loadEntry(dateStr) {
-    const e = entries[dateStr] || {};
-    setSelected('#periodChips', e.period ? ['period'] : ['none']);
-    setSelected('#moodChips', e.mood ? [e.mood] : []);
-    setSelected('#symptomChips', e.symptoms || []);
+  /* ===== CHARGER JOURNÉE ===== */
+  function loadSelectedDate() {
+    const e = entries[selectedDate] || {};
+    setSel('#moodChips', e.mood ? [e.mood] : []);
+    setSel('#symptomChips', e.symptoms || []);
     $('#painLevel').value = e.pain ?? 0;
     $('#discharge').value = e.discharge ?? 'aucune';
     $('#noteText').value = e.note ?? '';
+
+    const periodBtn = $('#togglePeriod');
+    const clearBtn = $('#clearDay');
+    if (e.period) {
+      periodBtn.classList.add('active');
+      clearBtn.classList.remove('active');
+    } else {
+      periodBtn.classList.remove('active');
+      clearBtn.classList.add('active');
+    }
   }
 
-  $('#saveEntry').addEventListener('click', () => {
-    const dateStr = $('#entryDate').value;
-    if (!dateStr) { toast('Choisis une date 🌸'); return; }
-    const periodSel = getSelected('#periodChips');
-    const moodSel = getSelected('#moodChips');
-    const symptoms = getSelected('#symptomChips');
-    entries[dateStr] = {
-      period: periodSel.includes('period'),
-      mood: moodSel[0] || null,
-      symptoms,
-      pain: parseInt($('#painLevel').value, 10) || 0,
-      discharge: $('#discharge').value,
-      note: $('#noteText').value.trim()
-    };
-    saveUserData();
-    toast('💕 Enregistré pour ' + currentUser.name);
+  /* ===== BOUTONS RAPIDES ===== */
+  $('#togglePeriod').addEventListener('click', () => {
+    if (!entries[selectedDate]) entries[selectedDate] = {};
+    entries[selectedDate].period = !entries[selectedDate].period;
+    saveData();
+    loadSelectedDate();
     renderCalendar();
+    toast(entries[selectedDate].period ? '🩸 Règles notées !' : 'Règles retirées');
   });
 
-  /* ============ DASHBOARD ============ */
+  $('#clearDay').addEventListener('click', () => {
+    if (!entries[selectedDate]) entries[selectedDate] = {};
+    entries[selectedDate].period = false;
+    saveData();
+    loadSelectedDate();
+    renderCalendar();
+    toast('✨ Jour noté comme "rien de spécial"');
+  });
+
+  /* ===== ENREGISTRER ===== */
+  $('#saveEntry').addEventListener('click', () => {
+    if (!entries[selectedDate]) entries[selectedDate] = {};
+    const moodSel = getSel('#moodChips');
+    entries[selectedDate].mood = moodSel[0] || null;
+    entries[selectedDate].symptoms = getSel('#symptomChips');
+    entries[selectedDate].pain = parseInt($('#painLevel').value, 10) || 0;
+    entries[selectedDate].discharge = $('#discharge').value;
+    entries[selectedDate].note = $('#noteText').value.trim();
+
+    saveData();
+    toast('💕 Enregistré !');
+    renderCalendar();
+    updateDashboard();
+  });
+
+  /* ===== DASHBOARD ===== */
   function updateDashboard() {
-    const info = computeCycleInfo();
+    const info = getCycles();
     $('#statCycle').textContent = info.cycles.length >= 2 ? info.avgCycle : '—';
     $('#statPeriod').textContent = info.cycles.length ? info.avgPeriod : '—';
     $('#statCount').textContent = info.cycles.length;
@@ -1107,29 +1865,19 @@
       const today = new Date(); today.setHours(0,0,0,0);
       const diff = dayDiff(today, info.nextPeriod);
       $('#statNext').textContent = diff > 0 ? `J-${diff}` : diff === 0 ? 'Auj.' : `J+${-diff}`;
-      const cycleDay = info.lastStart ? dayDiff(parseDate(info.lastStart), today) + 1 : 1;
+
+      const lastStart = info.cycles[info.cycles.length-1].start;
+      const cycleDay = dayDiff(parse(lastStart), today) + 1;
       const pct = Math.min(100, Math.max(0, (cycleDay / info.avgCycle) * 100));
-      const circumference = 2 * Math.PI * 28;
-      const offset = circumference - (pct / 100) * circumference;
+
       progressHTML = `
-        <div class="progress-ring">
-          <div class="ring">
-            <svg width="70" height="70">
-              <defs>
-                <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#f4a8b8"/>
-                  <stop offset="100%" stop-color="#c96a86"/>
-                </linearGradient>
-              </defs>
-              <circle class="bg" cx="35" cy="35" r="28"/>
-              <circle class="fg" cx="35" cy="35" r="28" stroke="url(#grad)"
-                stroke-dasharray="${circumference}" stroke-dashoffset="${offset}"/>
-            </svg>
-            <div class="ring-label">J${cycleDay}</div>
+        <div class="progress">
+          <div class="progress-label">
+            <span>Jour ${cycleDay} du cycle</span>
+            <span>${Math.round(pct)}%</span>
           </div>
-          <div class="progress-info">
-            <h4>Jour ${cycleDay} du cycle</h4>
-            <p>Sur ${info.avgCycle} jours en moyenne</p>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width:${pct}%"></div>
           </div>
         </div>
       `;
@@ -1139,64 +1887,65 @@
 
     const predDiv = $('#predictions');
     if (info.cycles.length < 1) {
-      predDiv.innerHTML = `<div class="empty-msg"><span class="big">🌸</span>Enregistre tes règles pour voir les prédictions.</div>`;
+      predDiv.innerHTML = `<div class="empty"><span class="big">🌸</span>Enregistre tes règles pour voir les prédictions.</div>`;
     } else {
       const nextStr = info.nextPeriod.toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long' });
       const ovStr = info.ovulation.toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long' });
       predDiv.innerHTML = progressHTML + `
-        <p style="font-size:0.86rem;margin-bottom:10px;color:var(--rose-profond);">
-          🌸 <strong>Prochaines règles :</strong><br>${nextStr}
-        </p>
-        <p style="font-size:0.86rem;margin-bottom:10px;color:var(--rose-profond);">
-          🥚 <strong>Ovulation estimée :</strong><br>${ovStr}
-        </p>
-        <p style="font-size:0.86rem;color:var(--rose-profond);">
-          💗 <strong>Période fertile :</strong><br>du ${fmt(addDays(info.ovulation, -5))} au ${fmt(addDays(info.ovulation, 1))}
-        </p>
+        <div class="pred-item">
+          <span class="emoji">🌸</span>
+          <div>
+            <strong>Prochaines règles</strong>
+            ${nextStr}
+          </div>
+        </div>
+        <div class="pred-item">
+          <span class="emoji">🥚</span>
+          <div>
+            <strong>Ovulation estimée</strong>
+            ${ovStr}
+          </div>
+        </div>
+        <div class="pred-item">
+          <span class="emoji">💗</span>
+          <div>
+            <strong>Période fertile</strong>
+            Du ${fmt(addDays(info.ovulation, -5))} au ${fmt(addDays(info.ovulation, 1))}
+          </div>
+        </div>
       `;
     }
-
-    const tips = [
-      "Prends soin de toi aujourd'hui, tu le mérites 💕",
-      "Une tisane chaude et un plaid doux, rien de mieux 🌸",
-      "N'oublie pas de t'hydrater, ton corps te dira merci 💧",
-      "Écoute ton corps, il connaît le chemin 🤍",
-      "Un petit chocolat ? Parfois c'est tout ce qu'il faut 🍫",
-      "Respire profondément, tu es exactement là où tu dois être 🌷",
-      "Offre-toi une pause, tu l'as bien méritée ✨"
-    ];
-    $('#tipText').textContent = tips[new Date().getDate() % tips.length];
   }
 
-  /* ============ HISTORY ============ */
-  function updateHistory() {
-    const info = computeCycleInfo();
+  /* ===== HISTORIQUE ===== */
+  function renderHistory() {
+    const info = getCycles();
     const list = $('#historyList');
     if (info.cycles.length === 0) {
-      list.innerHTML = `<div class="empty-msg"><span class="big">📜</span>Aucun cycle enregistré pour l'instant.</div>`;
+      list.innerHTML = `<div class="empty"><span class="big">📜</span>Aucun cycle enregistré pour l'instant.</div>`;
       return;
     }
     list.innerHTML = info.cycles.slice().reverse().map((c, i) => {
       const idx = info.cycles.length - i;
-      const start = parseDate(c.start).toLocaleDateString('fr-FR', { day:'numeric', month:'short', year:'numeric' });
+      const start = parse(c.start).toLocaleDateString('fr-FR', { day:'numeric', month:'short', year:'numeric' });
       return `
-        <div class="cycle-item">
+        <div class="cycle-row">
           <div>
-            <div class="date">Cycle #${idx}</div>
-            <div class="duration">Début : ${start}</div>
+            <div class="label">Cycle #${idx}</div>
+            <div class="date">Début : ${start}</div>
           </div>
-          <div class="cycle-badge">${c.days.length} j</div>
+          <div class="days">${c.days.length} j</div>
         </div>
       `;
     }).join('');
   }
 
-  /* ============ JOURNAL ============ */
+  /* ===== JOURNAL ===== */
   $('#saveJournal').addEventListener('click', () => {
     const txt = $('#journalText').value.trim();
     if (!txt) { toast('Écris quelque chose 🌸'); return; }
     journal.unshift({ id: Date.now(), date: new Date().toISOString(), text: txt });
-    saveUserData();
+    saveData();
     $('#journalText').value = '';
     renderJournal();
     toast('💌 Ajouté au journal');
@@ -1205,49 +1954,38 @@
   function renderJournal() {
     const list = $('#journalList');
     if (journal.length === 0) {
-      list.innerHTML = `<div class="empty-msg"><span class="big">💭</span>Ton journal est encore vide.<br>Écris ton premier souvenir !</div>`;
+      list.innerHTML = `<div class="empty"><span class="big">💭</span>Ton journal est encore vide.<br>Écris ton premier souvenir !</div>`;
       return;
     }
     list.innerHTML = journal.map(j => {
       const d = new Date(j.date).toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
       const safe = j.text.replace(/</g,'&lt;').replace(/\n/g,'<br>');
-      return `<div class="journal-entry">
-        <div class="meta">
+      return `<div class="journal-card">
+        <div class="date">
           <span>${d}</span>
-          <button class="delete" data-id="${j.id}">🗑️</button>
+          <button class="del" data-id="${j.id}">🗑️</button>
         </div>
-        <div>${safe}</div>
+        <div class="text">${safe}</div>
       </div>`;
     }).join('');
-    list.querySelectorAll('.delete').forEach(btn => {
+    list.querySelectorAll('.del').forEach(btn => {
       btn.addEventListener('click', () => {
         const id = parseInt(btn.dataset.id, 10);
         journal = journal.filter(j => j.id !== id);
-        saveUserData();
+        saveData();
         renderJournal();
         toast('Entrée supprimée');
       });
     });
   }
 
-  /* ============ INIT ============ */
+  /* ===== INIT ===== */
   function init() {
-    const session = restoreSession();
-    if (session) {
-      // Recharger les données du user pour vérifier qu'il existe encore
-      const users = Storage.get('users', {});
-      const user = users[session.email];
-      if (user) {
-        currentUser = { id: user.id, name: user.name, email: user.email };
-        enterApp(currentUser);
-        return;
-      } else {
-        setSession(null);
-      }
+    createPetals();
+    const saved = store.get('current_user', null);
+    if (saved) {
+      enterApp(saved);
     }
-    // Sinon → écran de connexion
-    $('#authScreen').classList.remove('hidden');
-    $('#app').classList.add('hidden');
   }
 
   if (document.readyState === 'loading') {
